@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confronto delle curve Potenza vs Velocit&agrave; del vento nelle famiglie di aerogeneratori</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Esperimento comparativo delle curve di potenza in funzione della velocit&agrave; del vento">
+    <meta name="keywords" content="curva di potenza, velocit&agrave; del vento, aerogeneratori, DSAS, RRC, DFIG, prestazioni">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #topic_content {
+            /* Unified in base.css */
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 23px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        p, li {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 18px;
+            margin: 18px 0;
+            font-size: 16px;
+        }
+
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 18px;
+            margin: 18px 0;
+            font-size: 16px;
+        }
+
+        .procedure-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 18px;
+            margin: 18px 0;
+            font-size: 16px;
+        }
+
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 18px;
+            margin: 18px 0;
+            font-size: 16px;
+        }
+
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .data-table {
+            background-color: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .formula-box {
+            background-color: #f9f9f9;
+            border: 2px solid #666;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+        }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("ComparisonofPowervsWindcurvesofW");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Confronto delle curve Potenza vs Velocit&agrave; del vento</h1>
+        </div>
+
+        <div id="topic_header_nav">
+            <a href="ComparisonofcutinindifferentWind.html"><img src="img/arrow_left.png" alt="Precedente"/></a>
+            <a href="ObservationoftheNacelleYawoperat.html"><img src="img/arrow_right.png" alt="Successivo"/></a>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Obiettivi di apprendimento</h3>
+            <p>Al completamento di questo esperimento sarai in grado di:</p>
+            <ul>
+                <li>Comprendere la curva di potenza caratteristica di un aerogeneratore</li>
+                <li>Identificare le differenze nell'efficienza di conversione energetica tra le tecnologie</li>
+                <li>Analizzare il comportamento nel range di velocit&agrave; al di sotto della velocit&agrave; del vento nominale</li>
+                <li>Creare rappresentazioni grafiche normalizzate per confrontare diversi aerogeneratori</li>
+                <li>Valutare quale tecnologia sfrutta meglio il vento in diverse condizioni</li>
+            </ul>
+        </div>
+
+        <h2>Introduzione: La curva di potenza</h2>
+
+        <div class="didactic-box">
+            <h3>📖 Concetto fondamentale: Curva Potenza vs Velocit&agrave; del vento</h3>
+            <p>La <span class="key-concept">curva di potenza</span> &egrave; una rappresentazione grafica che mostra la relazione tra la velocit&agrave; del vento e la potenza elettrica generata da un aerogeneratore.</p>
+            <p>Questa curva &egrave; l'"impronta digitale" di ogni aerogeneratore ed &egrave; essenziale per:</p>
+            <ul>
+                <li>Stimare la produzione annua di energia</li>
+                <li>Confrontare le prestazioni delle diverse tecnologie</li>
+                <li>Ottimizzare il progetto in base alle condizioni del sito</li>
+                <li>Valutare il ritorno sull'investimento del progetto</li>
+            </ul>
+        </div>
+
+        <h2>Caratteristiche delle curve ideali</h2>
+
+            <p>Le curve ideali di Potenza vs Velocit&agrave; del vento per le diverse famiglie di aerogeneratori sono descritte in dettaglio nel tutorial <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C4446494757544265686176696F724472697665547261696E2E68746D6C65/">qui</a>.</p>
+
+        <div class="important-note">
+            <h3>⚡ Differenza chiave tra le tecnologie</h3>
+            <p>Una delle principali differenze tra le famiglie di aerogeneratori &egrave; l'<strong>efficacia del trasferimento di energia quando la velocit&agrave; del vento &egrave; inferiore alla Potenza nominale</strong>.</p>
+            <p>In questa zona operativa, la capacit&agrave; di estrarre energia dal vento in modo efficiente determina in larga misura la produzione annua di energia dell'aerogeneratore.</p>
+        </div>
+
+        <h2>Zone caratteristiche della curva di potenza</h2>
+
+        <div class="didactic-box">
+            <h3>📊 Regioni della curva di potenza</h3>
+            <p>Una curva di potenza tipica ha quattro zone caratteristiche:</p>
+            <ol>
+                <li><strong>Zona I - Sotto il cut-in:</strong> Velocit&agrave; insufficiente, aerogeneratore fermo (Potenza = 0)</li>
+                <li><strong>Zona II - Tra cut-in e velocit&agrave; nominale:</strong> Potenza crescente, zona di massimo sfruttamento energetico</li>
+                <li><strong>Zona III - Tra velocit&agrave; nominale e cut-out:</strong> Potenza costante (Potenza nominale)</li>
+                <li><strong>Zona IV - Sopra il cut-out:</strong> Aerogeneratore fermo per sicurezza (Potenza = 0)</li>
+            </ol>
+        </div>
+
+        <h2>Obiettivo dell'esperimento</h2>
+
+        <div class="learning-objective">
+            <h3>🔬 Obiettivo sperimentale</h3>
+            <p>L'obiettivo di questo esperimento &egrave; <strong>creare grafici comparativi</strong> delle curve Potenza vs Velocit&agrave; del vento per le tre principali famiglie di aerogeneratori:</p>
+            <ul>
+                <li>DSAS (Direct Stall Active Stall)</li>
+                <li>RRC (Rotor Resistance Control)</li>
+                <li>DFIG (Doubly Fed Induction Generator)</li>
+            </ul>
+            <p>L'analisi si concentrer&agrave; in particolare sulla <strong>Zona II</strong>, dove si osservano le maggiori differenze di prestazioni.</p>
+        </div>
+
+        <h2>Metodologia dell'esperimento</h2>
+
+        <div class="procedure-box">
+            <h3>📋 Preparazione dei dati</h3>
+
+            <h4>Passo 1: Utilizza i simulatori dell'esperimento precedente</h4>
+            <p>Sfrutta i simulatori gi&agrave; configurati nell'esperimento <a href="ComparisonofcutinindifferentWind.html">"Confronto del cut-in nelle diverse famiglie di aerogeneratori"</a>.</p>
+
+            <h4>Passo 2: Crea la struttura dati</h4>
+            <p>Crea una tabella con 4 colonne:</p>
+            <div class="data-table">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <tr style="background-color: #ddd;">
+                        <th style="padding: 8px; border: 1px solid #999;">Velocit&agrave; del vento (m/s)</th>
+                        <th style="padding: 8px; border: 1px solid #999;">Potenza DSAS (kW)</th>
+                        <th style="padding: 8px; border: 1px solid #999;">Potenza RRC (kW)</th>
+                        <th style="padding: 8px; border: 1px solid #999;">Potenza DFIG (kW)</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #999;">4</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #999;">5</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                        <td style="padding: 8px; border: 1px solid #999;">...</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h4>Passo 3: Raccolta dati</h4>
+            <p>Per ogni aerogeneratore:</p>
+            <ol>
+                <li>Imposta la velocit&agrave; del vento (inizia dal cut-in fino a velocit&agrave; superiori a quella nominale)</li>
+                <li>Attendi che l'aerogeneratore raggiunga un funzionamento stabile</li>
+                <li>Registra la potenza generata in regime stazionario</li>
+                <li>Aumenta la velocit&agrave; del vento a passi regolari (raccomandato: 0,5 o 1 m/s)</li>
+            </ol>
+        </div>
+
+        <h2>Normalizzazione dei dati: Valori in per unit&agrave; (p.u.)</h2>
+
+        <div class="important-note">
+            <h3>⚠️ Nota critica sul confronto</h3>
+            <p>I tre aerogeneratori hanno <strong>valori di Potenza nominale diversi</strong>, il che rende difficile il confronto diretto. Pertanto, &egrave; necessario <span class="key-concept">normalizzare i dati</span> utilizzando valori "per unit&agrave;" (p.u.).</p>
+        </div>
+
+        <div class="didactic-box">
+            <h3>📐 Calcolo del valore per unit&agrave;</h3>
+            <p>Per ottenere valori "per unit&agrave;" (p.u.), dividi ogni valore di potenza osservato per la Potenza nominale dell'aerogeneratore corrispondente:</p>
+
+            <div class="formula-box">
+                <p><strong>Potenza (p.u.) = Potenza misurata (kW) / Potenza nominale (kW)</strong></p>
+            </div>
+
+            <p>Usa i seguenti valori di Potenza nominale:</p>
+            <ul>
+                <li><strong>DSAS:</strong> 1300 kW</li>
+                <li><strong>RRC:</strong> 660 kW</li>
+                <li><strong>DFIG:</strong> 1500 kW</li>
+            </ul>
+
+            <h4>Esempio di calcolo:</h4>
+            <p>Se l'aerogeneratore DFIG genera 750 kW a una certa velocit&agrave; del vento:</p>
+            <div class="formula-box">
+                Potenza (p.u.) = 750 kW / 1500 kW = 0,5 p.u.
+            </div>
+        </div>
+
+        <h2>Creazione del grafico comparativo</h2>
+
+        <div class="procedure-box">
+            <h3>📊 Generazione del grafico</h3>
+            <ol>
+                <li><strong>Converti tutti i dati in valori p.u.</strong> secondo le formule precedenti</li>
+                <li><strong>Crea un grafico con:</strong>
+                    <ul>
+                        <li>Asse X: Velocit&agrave; del vento (m/s)</li>
+                        <li>Asse Y: Potenza normalizzata (p.u.)</li>
+                    </ul>
+                </li>
+                <li><strong>Traccia le tre curve</strong> sullo stesso grafico usando colori o stili di linea diversi</li>
+                <li><strong>Aggiungi una legenda</strong> che identifichi ogni curva (DSAS, RRC, DFIG)</li>
+            </ol>
+        </div>
+
+        <h2>Risultato atteso</h2>
+
+        <p>Al corretto completamento dell'esperimento, dovresti ottenere un grafico simile al seguente:</p>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <img alt="Confronto produzione DSAS, RRC e DFIG" src="lib/Comparacion%20produccion%20DAS%20RRC%20y%20DFIG.jpg">
+            <p style="font-style: italic; font-size: 14px;">Figura 1: Curve di potenza normalizzate per le tre famiglie di aerogeneratori</p>
+        </div>
+
+        <h2>Analisi dei risultati</h2>
+
+        <div class="learning-objective">
+            <h3>🔍 Domande per l'analisi</h3>
+            <p>Una volta ottenute le curve, analizza i seguenti aspetti:</p>
+
+            <h4>1. Confronto nella Zona II (sotto la velocit&agrave; nominale):</h4>
+            <ul>
+                <li>Quale aerogeneratore ha la curva pi&ugrave; ripida? Cosa significa?</li>
+                <li>Quale raggiunge per primo il 50% della sua potenza nominale?</li>
+                <li>Quale tecnologia sfrutta meglio i venti deboli?</li>
+            </ul>
+
+            <h4>2. Velocit&agrave; del vento nominale:</h4>
+            <ul>
+                <li>A quale velocit&agrave; ogni aerogeneratore raggiunge la sua potenza nominale?</li>
+                <li>Perch&eacute; questa velocit&agrave; potrebbe differire tra le tecnologie?</li>
+                <li>Quali vantaggi ha raggiungere la potenza nominale a velocit&agrave; del vento pi&ugrave; basse?</li>
+            </ul>
+
+            <h4>3. Forma della curva:</h4>
+            <ul>
+                <li>Quale curva &egrave; pi&ugrave; uniforme? Quali implicazioni ha?</li>
+                <li>Si osservano differenze nella transizione tra le zone?</li>
+                <li>Come influisce il sistema di controllo sulla forma della curva?</li>
+            </ul>
+
+            <h4>4. Efficienza di conversione:</h4>
+            <ul>
+                <li>Quale tecnologia ha la maggiore efficienza nella zona di vento basso?</li>
+                <li>Quale tecnologia &egrave; pi&ugrave; efficiente nella zona di vento medio?</li>
+                <li>Come spiegheresti queste differenze da un punto di vista tecnico?</li>
+            </ul>
+        </div>
+
+        <div class="didactic-box">
+            <h3>💡 Interpretazione fisica</h3>
+            <p>Le differenze osservate nelle curve sono fondamentalmente dovute a:</p>
+            <ul>
+                <li><strong>Sistema di controllo:</strong> Pitch variabile vs pitch fisso vs controllo a velocit&agrave; variabile</li>
+                <li><strong>Tipo di generatore:</strong> Gabbia di scoiattolo, rotore avvolto o doppiamente alimentato</li>
+                <li><strong>Range di velocit&agrave;:</strong> Velocit&agrave; fissa vs velocit&agrave; variabile</li>
+                <li><strong>Strategia di regolazione:</strong> Stallo aerodinamico vs controllo attivo</li>
+            </ul>
+            <p>Ogni tecnologia rappresenta un diverso compromesso tra complessit&agrave;, costo e prestazioni.</p>
+        </div>
+
+        <h2>Applicazione pratica</h2>
+
+        <div class="important-note">
+            <h3>🌍 Rilevanza nei progetti reali</h3>
+            <p>La conoscenza di queste curve &egrave; essenziale per:</p>
+            <ul>
+                <li><strong>Selezione dell'aerogeneratore:</strong> Scegliere la tecnologia pi&ugrave; adatta in base al profilo del vento del sito</li>
+                <li><strong>Stima della produzione:</strong> Calcolo della produzione annua stimata combinando la curva di potenza con la distribuzione statistica del vento</li>
+                <li><strong>Analisi economica:</strong> Valutazione della redditivit&agrave; considerando l'investimento rispetto alla produzione attesa</li>
+                <li><strong>Ottimizzazione del parco eolico:</strong> Decisione sul mix tecnologico ottimale in un parco eolico</li>
+            </ul>
+        </div>
+
+        <h2>Conclusioni e riflessioni</h2>
+
+        <div class="learning-objective">
+            <h3>📝 Riepilogo dei concetti chiave</h3>
+            <ul>
+                <li>Le curve di potenza caratterizzano le prestazioni di ogni aerogeneratore</li>
+                <li>La normalizzazione (valori p.u.) consente il confronto di aerogeneratori di diverse dimensioni</li>
+                <li>La zona al di sotto della velocit&agrave; nominale &egrave; critica per la produzione annua di energia</li>
+                <li>Ogni tecnologia ha vantaggi in diversi range di velocit&agrave; del vento</li>
+                <li>La selezione ottimale dipende dalle caratteristiche specifiche del sito</li>
+            </ul>
+        </div>
+
+        <h2>Risorse supplementari</h2>
+
+        <div class="didactic-box">
+            <h3>📚 Per approfondire</h3>
+            <p>Si raccomanda di consultare:</p>
+            <ul>
+                <li>Tutorial sul comportamento specifico di ogni tecnologia in diverse condizioni di vento</li>
+                <li>Documentazione tecnica sui sistemi di controllo e regolazione</li>
+                <li>Casi studio sulla selezione degli aerogeneratori in progetti reali</li>
+                <li>Analisi delle distribuzioni del vento (Weibull) e la loro relazione con le curve di potenza</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

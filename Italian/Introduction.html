@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduzione - Esperimenti sugli Aerogeneratori</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Introduzione agli esperimenti virtuali con gli aerogeneratori">
+    <meta name="keywords" content="aerogeneratori, simulazione, esperimenti virtuali, energia eolica">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+        #topic_header_content {
+		padding-left: 40px;    /* NEW - to align with content */
+	}
+        body {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        #topic_content {
+            font-size: 18px;
+            line-height: 1.8;
+		padding-left: 40px;    /* NEW - separation from splitter */
+		padding-right: 30px;
+        }
+
+        h1 {
+            font-size: 32px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 26px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .simulator-info {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .objectives-list {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .objectives-list li {
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("Introduction");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Introduzione agli Esperimenti sugli Aerogeneratori</h1>
+        </div>
+
+        <div id="topic_header_nav">
+            <a href="WhythebladesinaWindTurbineturn.html"><img src="img/arrow_right.png" alt="Successivo"/></a>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="welcome-box">
+            <h2 class="welcome-title">🌬️ Benvenuto nel Laboratorio Virtuale degli Aerogeneratori</h2>
+            <p class="welcome-highlight">Questo manuale ti guider&agrave; attraverso una serie di esperimenti pratici progettati per comprendere il funzionamento delle diverse tecnologie di aerogeneratori tramite simulazione virtuale.</p>
+        </div>
+
+        <h2>Cosa troverai in questo manuale?</h2>
+
+        <p>Questo documento contiene la descrizione dettagliata di <span class="key-concept">esperimenti pratici</span> che puoi eseguire utilizzando la suite <span class="key-concept">Wind Farm Simulator</span>. Questi simulatori funzionano come <span class="key-concept">Banchi di Lavoro Virtuali</span> che ti permettono di sperimentare con diversi tipi di aerogeneratori senza la necessit&agrave; di attrezzatura fisica.</p>
+
+        <div class="simulator-info">
+            <h3>💻 Informazioni su Wind Farm Simulator</h3>
+            <p><strong>Wind Farm Simulator</strong> &egrave; una suite di simulatori didattici che riproduce il comportamento delle diverse famiglie di aerogeneratori in condizioni realistiche. Ti permette di:</p>
+            <ul>
+                <li>Osservare il comportamento del sistema in tempo reale</li>
+                <li>Modificare i parametri operativi e di configurazione</li>
+                <li>Eseguire misurazioni e confronti</li>
+                <li>Sperimentare con diverse condizioni di vento</li>
+                <li>Analizzare le prestazioni delle diverse tecnologie</li>
+            </ul>
+        </div>
+
+        <h2>Struttura del manuale</h2>
+
+        <p>Ogni esperimento in questo manuale include:</p>
+
+        <div class="objectives-list">
+            <h3>📋 Componenti di ogni esperimento:</h3>
+            <ul>
+                <li><strong>Obiettivi di apprendimento:</strong> Cosa imparerai al completamento dell'esperimento</li>
+                <li><strong>Fondamenti teorici:</strong> Concetti necessari per comprendere l'esperimento</li>
+                <li><strong>Procedura passo per passo:</strong> Istruzioni dettagliate per eseguire l'esperimento</li>
+                <li><strong>Tutorial associati:</strong> Collegamenti a materiale supplementare approfondito</li>
+                <li><strong>Attivit&agrave; di analisi:</strong> Compiti per consolidare l'apprendimento</li>
+            </ul>
+        </div>
+
+        <h2>Metodologia di apprendimento</h2>
+
+        <p>Questo manuale &egrave; progettato seguendo una metodologia di <span class="key-concept">apprendimento attivo</span>. Non limitarti a leggere: l'obiettivo &egrave; che tu <strong>sperimenti, osservi, analizzi e confronti</strong> i risultati ottenuti.</p>
+
+        <div class="simulator-info">
+            <h3>🎯 Approccio pedagogico</h3>
+            <p>Gli esperimenti sono organizzati in modo che tu sviluppi una comprensione progressiva:</p>
+            <ol>
+                <li><strong>Comprensione dei principi di base:</strong> Come e perch&eacute; funzionano gli aerogeneratori</li>
+                <li><strong>Analisi comparativa:</strong> Differenze tra le varie tecnologie</li>
+                <li><strong>Funzionamento e controllo:</strong> Sistemi di imbardata, pitch e regolazione</li>
+                <li><strong>Risposta dinamica:</strong> Comportamento in condizioni di vento variabile</li>
+                <li><strong>Aspetti economici:</strong> Costi operativi ed efficienza energetica</li>
+            </ol>
+        </div>
+
+        <h2>Come utilizzare questo manuale</h2>
+
+        <div class="objectives-list">
+            <h3>📖 Raccomandazioni per trarne il massimo:</h3>
+            <ul>
+                <li><strong>Segui l'ordine suggerito:</strong> Gli esperimenti sono sequenziati didatticamente</li>
+                <li><strong>Leggi i tutorial:</strong> Prima di ogni esperimento, rivedi i tutorial indicati</li>
+                <li><strong>Prendi appunti:</strong> Registra le tue osservazioni e i risultati</li>
+                <li><strong>Sperimenta liberamente:</strong> Una volta completato un esperimento, modifica i parametri e osserva gli effetti</li>
+                <li><strong>Confronta le tecnologie:</strong> Molti esperimenti ti chiederanno di confrontare diversi tipi di aerogeneratori</li>
+            </ul>
+        </div>
+
+        <h2>Famiglie di aerogeneratori che studierai</h2>
+
+        <p>Nel corso degli esperimenti lavorerai con tre principali famiglie di aerogeneratori:</p>
+
+        <div class="simulator-info">
+            <h3>⚡ Tecnologie degli aerogeneratori:</h3>
+            <ol>
+                <li><strong>DSAS (Direct Stall Active Stall):</strong> Generatore a gabbia di scoiattolo collegato direttamente alla rete, con controllo aerodinamico attivo per stallo</li>
+                <li><strong>RRC (Rotor Resistance Control):</strong> Generatore a rotore avvolto con controllo della resistenza del rotore</li>
+                <li><strong>DFIG (Doubly Fed Induction Generator):</strong> Generatore a induzione doppiamente alimentato con convertitori back-to-back</li>
+            </ol>
+        </div>
+
+        <h2>Prerequisiti</h2>
+
+        <p>Per trarre il massimo da questi esperimenti, &egrave; consigliabile avere una conoscenza di base di:</p>
+        <ul>
+            <li>Fisica (meccanica, elettricit&agrave;)</li>
+            <li>Macchine elettriche rotanti</li>
+            <li>Concetti di base dell'energia eolica</li>
+        </ul>
+
+        <div class="welcome-box">
+            <h3 class="welcome-title">🚀 Iniziamo!</h3>
+            <p class="welcome-highlight">Stai per intraprendere un affascinante viaggio nel mondo della tecnologia eolica. Ogni esperimento ti avviciner&agrave; alla comprensione di come funzionano queste impressionanti macchine che stanno trasformando il nostro sistema energetico.</p>
+            <p class="welcome-highlight"><strong>Fai clic su "Successivo" per iniziare con il primo esperimento.</strong></p>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

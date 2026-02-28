@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparação das curvas Potência vs Velocidade do Vento</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Comparação das curvas de potência em função da velocidade do vento para diferentes famílias de aerogeradores">
+    <meta name="keywords" content="curva de potência, velocidade do vento, DSAS, RRC, DFIG, potência nominal, cut-in, cut-out">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header { background-color: #EFEFEF; }
+        body { font-size: 15px; line-height: 1.6; }
+        #topic_content { }
+        h1 { font-size: 28px; line-height: 1.3; }
+        h2 { font-size: 23px; line-height: 1.4; margin-top: 25px; margin-bottom: 15px; }
+        h3 { font-size: 20px; line-height: 1.4; }
+        h4 { font-size: 18px; line-height: 1.4; margin-top: 15px; }
+        p, li { font-size: 16px; margin-bottom: 12px; }
+        .learning-objective { background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 18px; margin: 18px 0; }
+        .didactic-box { background-color: #f0f8ff; border-left: 4px solid #0066cc; padding: 18px; margin: 18px 0; }
+        .procedure-box { background-color: #e8f5e9; border-left: 4px solid #4caf50; padding: 18px; margin: 18px 0; }
+        .important-note { background-color: #ffe6e6; border-left: 4px solid #cc0000; padding: 18px; margin: 18px 0; }
+        .key-concept { font-weight: bold; color: #0066cc; }
+        img { max-width: 100%; height: auto; margin: 15px 0; display: block; }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("ComparisonofPowervsWindcurvesofW");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Comparação das curvas Potência vs Velocidade do Vento de diferentes famílias de aerogeradores</h1>
+        </div>
+        <div id="topic_header_nav">
+            <a href="ComparisonofcutinindifferentWind.html"><img src="img/arrow_left.png" alt="Anterior"/></a>
+            <a href="ObservationoftheNacelleYawoperat.html"><img src="img/arrow_right.png" alt="Seguinte"/></a>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Objetivos de aprendizagem</h3>
+            <p>Ao concluir este experimento, você será capaz de:</p>
+            <ul>
+                <li>Compreender o que é uma curva de potência e por que é fundamental</li>
+                <li>Identificar as zonas operacionais de um aerogerador na curva de potência</li>
+                <li>Comparar as curvas de potência das famílias DSAS, RRC e DFIG</li>
+                <li>Analisar o impacto da tecnologia de controle na forma da curva</li>
+                <li>Relacionar as diferenças observadas com os mecanismos de cada tecnologia</li>
+            </ul>
+        </div>
+
+        <h2>Introdução: A curva de potência</h2>
+
+        <div class="didactic-box">
+            <h3>📊 O que é uma curva de potência?</h3>
+            <p>A <span class="key-concept">curva de potência</span> de um aerogerador é o gráfico que mostra a relação entre a velocidade do vento e a potência elétrica gerada. É o "cartão de identidade" do aerogerador.</p>
+            <p>Numa curva de potência típica se distinguem:</p>
+            <ul>
+                <li><strong>Velocidade de cut-in:</strong> Velocidade mínima do vento para começar a gerar</li>
+                <li><strong>Zona de carga parcial:</strong> A potência cresce com o vento (tipicamente com o cubo da velocidade)</li>
+                <li><strong>Velocidade nominal:</strong> A partir desta velocidade se alcança a potência nominal</li>
+                <li><strong>Zona de potência nominal:</strong> A potência se mantém constante (idealmente)</li>
+                <li><strong>Velocidade de cut-out:</strong> Velocidade máxima operacional — o aerogerador se desliga por segurança</li>
+            </ul>
+        </div>
+
+        <h2>Curvas oficiais de cada família</h2>
+
+        <div class="didactic-box">
+            <h3>📈 Curvas de referência</h3>
+            <p>Cada família de aerogeradores tem uma curva característica oficial. Consulte-as nos seguintes tutoriais:</p>
+            <ul>
+                <li><strong>DSAS (Pitch fixo + Stall):</strong> <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C506F77657276657273757377696E646F6666696369616C63757276652E68746D6C65/">Curva Potência vs Vento DSAS</a></li>
+                <li><strong>RRC:</strong> <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C506F77657276657273757377696E646F6666696369616C63757276652E68746D6C65/">Curva Potência vs Vento RRC</a></li>
+                <li><strong>DFIG:</strong> <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C506F77657276657273757377696E646F6666696369616C63757276652E68746D6C65/">Curva Potência vs Vento DFIG</a></li>
+            </ul>
+        </div>
+
+        <h2>Procedimento do experimento</h2>
+
+        <div class="procedure-box">
+            <h3>📝 Obtenção de dados</h3>
+            <p>Para cada família de aerogeradores:</p>
+            <ol>
+                <li>Abra o simulador correspondente</li>
+                <li>Configure uma velocidade de vento constante (comece em 4 m/s)</li>
+                <li>Permita que o aerogerador alcance o funcionamento estável</li>
+                <li>Registre a potência gerada</li>
+                <li>Aumente a velocidade do vento em incrementos de 1 m/s</li>
+                <li>Repita até chegar à velocidade de cut-out</li>
+                <li>Represente graficamente Potência vs Velocidade do Vento</li>
+            </ol>
+        </div>
+
+        <h2>Diferenças fundamentais entre curvas</h2>
+
+        <div class="important-note">
+            <h3>⚠️ Diferenças-chave a observar</h3>
+            
+            <h4>DSAS com Pitch fixo (Stall passivo):</h4>
+            <ul>
+                <li>A partir da velocidade nominal, a potência <strong>diminui</strong></li>
+                <li>A limitação é passiva (desenho aerodinâmico das pás)</li>
+                <li>Não mantém potência nominal constante</li>
+            </ul>
+            
+            <h4>DSAS com Pitch variável e RRC:</h4>
+            <ul>
+                <li>A partir da velocidade nominal, a potência se mantém <strong>aproximadamente constante</strong></li>
+                <li>Utilizam controle ativo de pitch para limitar a potência</li>
+            </ul>
+            
+            <h4>DFIG:</h4>
+            <ul>
+                <li>Melhor desempenho a cargas parciais (otimização da velocidade de rotação)</li>
+                <li>Potência nominal mantida de forma precisa</li>
+                <li>Controle mais suave e eficiente</li>
+            </ul>
+        </div>
+
+        <h2>Análise comparativa</h2>
+
+        <div class="learning-objective">
+            <h3>📝 Perguntas de análise</h3>
+            <ol>
+                <li><strong>Sobre a forma das curvas:</strong>
+                    <ul>
+                        <li>Por que a curva do DSAS com pitch fixo cai após a velocidade nominal?</li>
+                        <li>Por que as curvas com pitch variável conseguem manter a potência constante?</li>
+                        <li>Que vantagens oferece o DFIG na zona de carga parcial?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre a eficiência:</strong>
+                    <ul>
+                        <li>Que tecnologia extrai mais energia para um mesmo perfil de vento?</li>
+                        <li>A que velocidade de vento são mais evidentes as diferenças?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre aspectos práticos:</strong>
+                    <ul>
+                        <li>Como se utilizam estas curvas no dimensionamento de parques eólicos?</li>
+                        <li>Que impacto têm as diferenças observadas nos custos operacionais?</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Conceitos-chave</h2>
+
+        <div class="didactic-box">
+            <h3>📌 Resumo</h3>
+            <ul>
+                <li>A <strong>curva de potência</strong> define o desempenho energético de um aerogerador</li>
+                <li>As diferentes tecnologias produzem curvas com formas significativamente distintas</li>
+                <li>O <strong>controle de pitch</strong> é determinante na zona de potência nominal</li>
+                <li>A <strong>velocidade variável</strong> (DFIG) melhora o desempenho a cargas parciais</li>
+                <li>A curva de potência é fundamental para dimensionar parques eólicos e estimar a produção anual</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

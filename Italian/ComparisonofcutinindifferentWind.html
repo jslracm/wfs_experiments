@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confronto del cut-in nelle diverse famiglie di aerogeneratori</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Esperimento comparativo del processo di cut-in (avviamento) negli aerogeneratori DSAS, RRC e DFIG">
+    <meta name="keywords" content="cut-in, avviamento, aerogeneratori, DSAS, RRC, DFIG, confronto">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+
+        body {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        #topic_content {
+            /* Unified in base.css */
+        }
+
+        h1 {
+            font-size: 32px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 26px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        p, li {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .procedure-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .data-table {
+            background-color: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        ol li {
+            margin-bottom: 20px;
+        }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("ComparisonofcutinindifferentWind");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Confronto del cut-in nelle diverse famiglie di aerogeneratori</h1>
+        </div>
+
+        <div id="topic_header_nav">
+            <a href="WhythebladesinaWindTurbineturn.html"><img src="img/arrow_left.png" alt="Precedente"/></a>
+            <a href="ComparisonofPowervsWindcurvesofW.html"><img src="img/arrow_right.png" alt="Successivo"/></a>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Obiettivi di apprendimento</h3>
+            <p>Al completamento di questo esperimento sarai in grado di:</p>
+            <ul>
+                <li>Comprendere il processo di cut-in (avviamento) in un aerogeneratore</li>
+                <li>Identificare le differenze nel comportamento di avviamento tra le tre principali famiglie di aerogeneratori</li>
+                <li>Analizzare l'evoluzione delle variabili chiave durante la transizione da fermo a produzione</li>
+                <li>Creare e analizzare grafici comparativi del tempo di avviamento in funzione della velocit&agrave; del vento</li>
+            </ul>
+        </div>
+
+        <h2>Cos'&egrave; il cut-in o avviamento?</h2>
+
+        <div class="didactic-box">
+            <h3>📖 Concetto: Cut-in (Avviamento)</h3>
+            <p>Il <span class="key-concept">cut-in</span> &egrave; il processo mediante il quale un aerogeneratore passa dallo stato <strong>fermo</strong> (sistema di trasmissione a riposo e generatore disconnesso dalla rete) allo stato di <strong>produzione</strong> (generazione di elettricit&agrave; e alimentazione della rete elettrica).</p>
+            <p>Questo processo coinvolge pi&ugrave; sottosistemi dell'aerogeneratore e varia significativamente a seconda della tecnologia utilizzata.</p>
+        </div>
+
+        <h2>Importanza dello studio comparativo</h2>
+
+        <p>Ogni famiglia di aerogeneratori utilizza strategie e tecnologie diverse per eseguire l'avviamento. Comprendere queste differenze ti permetter&agrave; di:</p>
+        <ul>
+            <li>Valutare i vantaggi e le limitazioni di ogni tecnologia</li>
+            <li>Comprendere l'impatto sulla produzione di energia</li>
+            <li>Analizzare i requisiti di manutenzione e l'usura</li>
+            <li>Ottimizzare la selezione degli aerogeneratori in base alle condizioni del sito</li>
+        </ul>
+
+        <h2>Metodologia dell'esperimento</h2>
+
+        <div class="important-note">
+            <h3>🔬 Obiettivo sperimentale</h3>
+            <p>Creare una tabella di dati per ogni tipo di aerogeneratore che metta in relazione la <strong>velocit&agrave; del vento</strong> con il <strong>tempo necessario per completare l'avviamento</strong>.</p>
+        </div>
+
+        <div class="data-table">
+            <h3>📊 Struttura della tabella dati</h3>
+            <p>Per ogni aerogeneratore creerai una tabella con due colonne:</p>
+            <ul>
+                <li><strong>Velocit&agrave; del vento (m/s):</strong> Da 6 m/s a 17 m/s con incrementi di 1 m/s</li>
+                <li><strong>Tempo di avviamento (s):</strong> Tempo misurato dall'inizio fino alla produzione stabile</li>
+            </ul>
+        </div>
+
+        <div class="didactic-box">
+            <h3>🛠️ Strumento di misura: StripRecorders</h3>
+            <p>Utilizzerai la funzionalit&agrave; <span class="key-concept">StripRecorders</span> (registratori grafici) dei simulatori per:</p>
+            <ul>
+                <li>Visualizzare l'evoluzione temporale delle variabili</li>
+                <li>Misurare le distanze temporali tra gli eventi</li>
+                <li>Creare copie attive delle misurazioni</li>
+            </ul>
+            <p>📚 Consulta il tutorial "<a href="acmsl://viewertutorial%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C4C64505F48656C705C41637469766568617264636F706965732E68746D6C">Copie attive</a>" per imparare a usare questo strumento.</p>
+        </div>
+
+        <h2>Procedura sperimentale</h2>
+
+        <div class="procedure-box">
+            <h3>📝 Esperimento 1: Aerogeneratore DSAS</h3>
+            <h4>Tipo: Generatore a gabbia di scoiattolo collegato direttamente alla rete con controllo aerodinamico attivo per stallo</h4>
+
+            <p><strong>Preparazione:</strong></p>
+            <ul>
+                <li>Consulta il tutorial "<a href="acmsl://viewertutorial%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C53657474696E67746865636F6E646974696F6E73666F726157696E64547572622E68746D6C65">Impostazione delle condizioni per l'avviamento di un aerogeneratore con vento basso</a>"</li>
+                <li>Familiarizza con i controlli del simulatore DSAS</li>
+                <li>Identifica le variabili chiave da monitorare</li>
+            </ul>
+
+            <p><strong>Esecuzione:</strong></p>
+            <ol>
+                <li>Avvia il simulatore DSAS con una velocit&agrave; del vento di 6 m/s</li>
+                <li>Attiva gli StripRecorders per le variabili principali:
+                    <ul>
+                        <li>Velocit&agrave; di rotazione del rotore (rpm)</li>
+                        <li>Potenza generata (kW)</li>
+                        <li>Stato del generatore (connesso/disconnesso)</li>
+                    </ul>
+                </li>
+                <li>Avvia il processo di avviamento</li>
+                <li>Osserva e registra il tempo dall'inizio fino al raggiungimento della produzione stabile</li>
+                <li>Ripeti l'esperimento aumentando la velocit&agrave; del vento a passi di 1 m/s fino a 17 m/s</li>
+                <li>Registra tutti i tempi nella tabella dati</li>
+            </ol>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📝 Esperimento 2: Aerogeneratore RRC</h3>
+            <h4>Tipo: Generatore a induzione con rotore avvolto a controllo di resistenza e angolo di pitch delle pale</h4>
+
+            <p><strong>Preparazione:</strong></p>
+            <ul>
+                <li>Apri il simulatore <a href="acmsl://ldp%20-c%20rrcr12.conf">RRC</a></li>
+                <li>Consulta il tutorial "<a href="acmsl://viewertutorial%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C437574696E73657175656E63657769746877696E6462656C6F776E6F6D696E612E68746D6C65">Sequenza di cut-in con vento sotto la velocit&agrave; nominale</a>"</li>
+            </ul>
+
+            <p><strong>Esecuzione:</strong></p>
+            <ol>
+                <li>Ripeti la stessa procedura dell'esperimento 1</li>
+                <li>Presta particolare attenzione a:
+                    <ul>
+                        <li>Il comportamento del controllo della resistenza del rotore</li>
+                        <li>Il movimento del sistema di pitch</li>
+                        <li>L'evoluzione della velocit&agrave; di rotazione</li>
+                    </ul>
+                </li>
+                <li>Completa la tabella dati per l'RRC</li>
+            </ol>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📝 Esperimento 3: Aerogeneratore DFIG</h3>
+            <h4>Tipo: Generatore a induzione doppiamente alimentato con controllo dell'angolo di pitch</h4>
+
+            <p><strong>Preparazione:</strong></p>
+            <ul>
+                <li>Apri il simulatore <a href="acmsl://ldp%20-c%20DFIGr12_50Hz.conf">DFIG (50Hz)</a> o <a href="acmsl://ldp%20-c%20DFIGr12_60Hz.conf">DFIG (60Hz)</a> a seconda della tua regione</li>
+                <li>Consulta il tutorial "<a href="acmsl://viewertutorial%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C54435374617274557057696E6442656C6F774E6F6D696E616C2E68746D6C65">Avviamento (cut-in) con vento sotto la velocit&agrave; nominale</a>"</li>
+            </ul>
+
+            <p><strong>Esecuzione:</strong></p>
+            <ol>
+                <li>Ripeti la procedura degli esperimenti precedenti</li>
+                <li>Osserva in particolare:
+                    <ul>
+                        <li>Il comportamento dei convertitori back-to-back</li>
+                        <li>La strategia di controllo a velocit&agrave; variabile</li>
+                        <li>Il range di velocit&agrave; operativa</li>
+                    </ul>
+                </li>
+                <li>Completa la tabella dati per il DFIG</li>
+            </ol>
+        </div>
+
+        <h2>Analisi dei risultati</h2>
+
+        <div class="learning-objective">
+            <h3>📊 Attivit&agrave; di analisi</h3>
+            <ol>
+                <li><strong>Crea grafici comparativi:</strong>
+                    <ul>
+                        <li>Rappresenta le tre curve "Tempo di avviamento vs Velocit&agrave; del vento" sullo stesso grafico</li>
+                        <li>Usa colori diversi per ogni tecnologia</li>
+                    </ul>
+                </li>
+                <li><strong>Analizza le tendenze:</strong>
+                    <ul>
+                        <li>Come varia il tempo di avviamento con la velocit&agrave; del vento?</li>
+                        <li>Quale tecnologia si avvia pi&ugrave; rapidamente?</li>
+                        <li>Esistono velocit&agrave; critiche in cui il comportamento cambia?</li>
+                    </ul>
+                </li>
+                <li><strong>Confronta le tecnologie:</strong>
+                    <ul>
+                        <li>Quale aerogeneratore ha l'avviamento pi&ugrave; fluido?</li>
+                        <li>Quale genera maggiori sollecitazioni meccaniche durante l'avviamento?</li>
+                        <li>Quale impatto ha questo sulla manutenzione?</li>
+                    </ul>
+                </li>
+                <li><strong>Rifletti sulle applicazioni:</strong>
+                    <ul>
+                        <li>In un sito con venti variabili, quale tecnologia sarebbe pi&ugrave; efficiente?</li>
+                        <li>Come influisce il tempo di avviamento sulla produzione annua di energia?</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="important-note">
+            <h3>⚡ Punti chiave per la tua relazione</h3>
+            <p>Al termine dell'esperimento, assicurati di poter rispondere a:</p>
+            <ul>
+                <li>Quali sono le principali differenze nel processo di avviamento di ogni tecnologia?</li>
+                <li>Quali vantaggi e svantaggi presenta ogni metodo di avviamento?</li>
+                <li>Come influiscono i sistemi di controllo (pitch, resistenza del rotore, convertitori) sull'avviamento?</li>
+                <li>Qual &egrave; la relazione tra complessit&agrave; tecnologica e prestazioni di avviamento?</li>
+            </ul>
+        </div>
+
+        <h2>Risorse supplementari</h2>
+
+        <div class="didactic-box">
+            <h3>📚 Per approfondire</h3>
+            <p>Si raccomanda di consultare i seguenti tutorial per comprendere in dettaglio ogni tecnologia:</p>
+            <ul>
+                <li><strong>DSAS:</strong> Fondamenti del controllo aerodinamico per stallo</li>
+                <li><strong>RRC:</strong> Controllo della resistenza del rotore avvolto</li>
+                <li><strong>DFIG:</strong> Generatori doppiamente alimentati e convertitori back-to-back</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

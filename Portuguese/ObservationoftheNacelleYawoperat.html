@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observação das operações de orientação da nacele (Yaw)</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Experimento de observação e análise das operações de orientação da nacele em aerogeradores">
+    <meta name="keywords" content="yaw, nacele, orientação, direção do vento, motores de yaw, aerogerador">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header { background-color: #EFEFEF; }
+        body { font-size: 15px; line-height: 1.6; }
+        #topic_content { }
+        h1 { font-size: 28px; line-height: 1.3; }
+        h2 { font-size: 23px; line-height: 1.4; margin-top: 25px; margin-bottom: 15px; }
+        h3 { font-size: 20px; line-height: 1.4; }
+        h4 { font-size: 18px; line-height: 1.4; margin-top: 15px; }
+        p, li { font-size: 16px; margin-bottom: 12px; }
+        .learning-objective { background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 18px; margin: 18px 0; }
+        .didactic-box { background-color: #f0f8ff; border-left: 4px solid #0066cc; padding: 18px; margin: 18px 0; }
+        .procedure-box { background-color: #e8f5e9; border-left: 4px solid #4caf50; padding: 18px; margin: 18px 0; }
+        .important-note { background-color: #ffe6e6; border-left: 4px solid #cc0000; padding: 18px; margin: 18px 0; }
+        .key-concept { font-weight: bold; color: #0066cc; }
+        img { max-width: 100%; height: auto; margin: 15px 0; display: block; }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("ObservationoftheNacelleYawoperat");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Observação das operações de orientação da nacele (Yaw)</h1>
+        </div>
+        <div id="topic_header_nav">
+            <a href="ComparisonofPowervsWindcurvesofW.html"><img src="img/arrow_left.png" alt="Anterior"/></a>
+            <a href="CostofPowerCablesuntwisting.html"><img src="img/arrow_right.png" alt="Seguinte"/></a>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Objetivos de aprendizagem</h3>
+            <p>Ao concluir este experimento, você será capaz de:</p>
+            <ul>
+                <li>Compreender por que a nacele de um aerogerador precisa orientar-se</li>
+                <li>Identificar os componentes do sistema de yaw</li>
+                <li>Observar o processo de orientação no simulador</li>
+                <li>Analisar o efeito do desalinhamento na produção de energia</li>
+                <li>Compreender o problema da torção dos cabos de potência</li>
+            </ul>
+        </div>
+
+        <h2>Introdução: O sistema de Yaw</h2>
+
+        <div class="didactic-box">
+            <h3>🔄 O que é o sistema de Yaw?</h3>
+            <p>O <span class="key-concept">sistema de yaw</span> (sistema de orientação) é o mecanismo que permite à nacele do aerogerador girar sobre a torre para manter o rotor <strong>alinhado com a direção do vento</strong>.</p>
+            <p>Um aerogerador capta a máxima energia quando o rotor está perfeitamente perpendicular à direção do vento. Qualquer desalinhamento reduz a potência captada.</p>
+            
+            <h4>Componentes principais:</h4>
+            <ul>
+                <li><strong>Sensores de direção do vento:</strong> Biruta e/ou anemômetros direcionais montados no topo da nacele</li>
+                <li><strong>Motores de yaw:</strong> Tipicamente motores elétricos com redutores que giram a nacele</li>
+                <li><strong>Sistema de freio de yaw:</strong> Para fixar a posição uma vez alinhada</li>
+                <li><strong>Controlador:</strong> Lógica que decide quando e quanto girar</li>
+            </ul>
+        </div>
+
+        <h2>Procedimento do experimento</h2>
+
+        <div class="procedure-box">
+            <h3>📝 Observação do sistema de Yaw</h3>
+            <p>Para observar o funcionamento do sistema de yaw:</p>
+            <ol>
+                <li>Abra qualquer dos simuladores:
+                    <ul>
+                        <li><a href="acmsl://ldp%20-c%20dsas/">Simulador DSAS</a></li>
+                        <li><a href="acmsl://ldp%20-c%20rrc/">Simulador RRC</a></li>
+                        <li><a href="acmsl://ldp%20-c%20dfig/">Simulador DFIG</a></li>
+                    </ul>
+                </li>
+                <li>Configure um perfil de vento com <strong>mudanças de direção</strong></li>
+                <li>Observe como a nacele gira para seguir o vento</li>
+                <li>Monitore a orientação da nacele e a direção do vento em tempo real</li>
+                <li>Observe o efeito das mudanças de direção na potência gerada</li>
+            </ol>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📊 Variáveis a observar</h3>
+            <ul>
+                <li><strong>Direção do vento (graus):</strong> A direção real do vento</li>
+                <li><strong>Orientação da nacele (graus):</strong> A direção para onde a nacele está apontando</li>
+                <li><strong>Erro de yaw (graus):</strong> A diferença entre direção do vento e orientação da nacele</li>
+                <li><strong>Estado dos motores de yaw:</strong> Ativados/desativados, sentido de giro</li>
+                <li><strong>Potência gerada (kW):</strong> Como se afeta pelo desalinhamento</li>
+                <li><strong>Contador de voltas dos cabos:</strong> Acumulação de torção nos cabos</li>
+            </ul>
+        </div>
+
+        <h2>O problema da torção dos cabos</h2>
+
+        <div class="important-note">
+            <h3>⚠️ Cabos de potência e orientação</h3>
+            <p>Um aspecto crítico da orientação é a <span class="key-concept">torção dos cabos de potência</span>:</p>
+            <ul>
+                <li>Os cabos de potência descem pela torre, desde a nacele até a base</li>
+                <li>Quando a nacele gira, os cabos se <strong>torcem progressivamente</strong></li>
+                <li>Se a nacele gira sempre no mesmo sentido, os cabos podem alcançar uma torção perigosa</li>
+                <li>Quando se alcança o <strong>limite de voltas</strong>, o aerogerador deve realizar um <strong>desenrolamento</strong> (untwisting)</li>
+                <li>O desenrolamento requer <strong>desconectar-se da rede</strong>, resultando em perda de produção</li>
+            </ul>
+            <p>Este tema é aprofundado no próximo experimento: <a href="CostofPowerCablesuntwisting.html">Custo do desenrolamento dos cabos de potência</a></p>
+        </div>
+
+        <h2>Estratégias de controle</h2>
+
+        <div class="didactic-box">
+            <h3>🛠️ Como funciona o controle de yaw</h3>
+            <p>O controlador de yaw usa diferentes estratégias para equilibrar:</p>
+            <ul>
+                <li><strong>Precisão de alinhamento:</strong> Manter o rotor o mais alinhado possível com o vento</li>
+                <li><strong>Minimização de movimentos:</strong> Evitar girar desnecessariamente (desgaste de componentes)</li>
+                <li><strong>Gestão de cabos:</strong> Tentar equilibrar giros em ambos os sentidos</li>
+            </ul>
+            
+            <h4>Parâmetros típicos:</h4>
+            <ul>
+                <li><strong>Zona morta:</strong> Margem de erro permitida antes de ativar os motores (tipicamente 5-10°)</li>
+                <li><strong>Velocidade de yaw:</strong> Velocidade de giro da nacele (tipicamente 0,3-0,5 °/s)</li>
+                <li><strong>Tempo de filtragem:</strong> Tempo durante o qual a mudança de direção deve manter-se antes de reagir</li>
+            </ul>
+        </div>
+
+        <h2>Análise e reflexão</h2>
+
+        <div class="learning-objective">
+            <h3>📝 Perguntas de análise</h3>
+            <ol>
+                <li><strong>Sobre o alinhamento:</strong>
+                    <ul>
+                        <li>Qual é a perda de potência típica com um desalinhamento de 10°? E de 30°?</li>
+                        <li>Por que o controlador não gira a nacele continuamente para manter alinhamento perfeito?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre os cabos:</strong>
+                    <ul>
+                        <li>Que fatores determinam com que rapidez se acumula a torção?</li>
+                        <li>É possível prever quando será necessário um desenrolamento?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre a eficiência:</strong>
+                    <ul>
+                        <li>Como se compara o consumo energético dos motores de yaw com a produção do aerogerador?</li>
+                        <li>Existe uma zona morta "ótima" que equilibre todos os fatores?</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Conceitos-chave</h2>
+
+        <div class="didactic-box">
+            <h3>📌 Resumo</h3>
+            <ul>
+                <li>O sistema de <strong>yaw</strong> mantém o aerogerador alinhado com o vento</li>
+                <li>O desalinhamento reduz a potência captada (proporcional a cos³ do ângulo de erro)</li>
+                <li>Os movimentos de yaw causam <strong>torção nos cabos de potência</strong></li>
+                <li>O controle de yaw equilibra precisão, desgaste e gestão de cabos</li>
+                <li>O <strong>desenrolamento</strong> é um processo custoso que interrompe a produção</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

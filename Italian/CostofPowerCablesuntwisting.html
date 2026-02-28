@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costo del distorcimento dei cavi di potenza</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Esperimento per calcolare il costo economico delle operazioni di distorcimento dei cavi">
+    <meta name="keywords" content="distorcimento, cavi, yaw, costo, perdita di produzione, aerogeneratore">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #topic_content {
+            /* Unified in base.css */
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 23px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        h4 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-top: 15px;
+        }
+
+        p, li {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .procedure-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .calculation-box {
+            background-color: #f9f9f9;
+            border: 2px solid #666;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .data-table {
+            background-color: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #999;
+            text-align: left;
+        }
+
+        th {
+            background-color: #ddd;
+            font-weight: bold;
+        }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("CostofPowerCablesuntwisting");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Costo del distorcimento dei cavi di potenza</h1>
+        </div>
+
+        <div id="topic_header_nav">
+            <a href="ObservationoftheNacelleYawoperat.html"><img src="img/arrow_left.png" alt="Precedente"/></a>
+            <a href="Responsetowindgusts.html"><img src="img/arrow_right.png" alt="Successivo"/></a>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Obiettivi di apprendimento</h3>
+            <p>Dopo aver completato questo esperimento sarai in grado di:</p>
+            <ul>
+                <li>Comprendere perch&eacute; il distorcimento dei cavi ha un costo economico significativo</li>
+                <li>Calcolare il tempo totale di un'operazione completa di distorcimento</li>
+                <li>Stimare le perdite di produzione associate a questo processo</li>
+                <li>Analizzare le componenti del costo: produzione persa vs consumo dei motori</li>
+                <li>Valutare le strategie per minimizzare l'impatto economico del distorcimento</li>
+            </ul>
+        </div>
+
+        <h2>Introduzione: Perch&eacute; c'&egrave; un costo?</h2>
+
+        <div class="didactic-box">
+            <h3>💰 Il problema economico del distorcimento</h3>
+            <p>Come abbiamo visto nell'esperimento precedente, i cavi di potenza si attorcigliano progressivamente man mano che la gondola ruota seguendo i cambiamenti nella direzione del vento. Quando viene raggiunto il limite di attorcigliamento, l'aerogeneratore deve eseguire un'<span class="key-concept">operazione di distorcimento</span>.</p>
+
+            <p>Questa operazione ha diverse componenti di costo:</p>
+            <ul>
+                <li><strong>Disconnessione dalla rete (cut-out):</strong> Durante questa fase non viene generata elettricit&agrave;</li>
+                <li><strong>Rotazione di distorcimento:</strong> La gondola deve ruotare diversi giri completi, un processo che richiede tempo</li>
+                <li><strong>Riconnessione alla rete (cut-in):</strong> &Egrave; necessario ulteriore tempo fino al raggiungimento della produzione stabile</li>
+                <li><strong>Consumo dei motori di imbardata:</strong> Questi motori consumano energia durante il processo</li>
+            </ul>
+
+            <p>L'<strong>obiettivo di questo esperimento</strong> &egrave; quantificare questi costi in termini economici.</p>
+        </div>
+
+        <h2>Definizione del problema</h2>
+
+        <div class="important-note">
+            <h3>📋 Scenario di analisi</h3>
+            <p>Considereremo il seguente scenario realistico:</p>
+
+            <h4>Condizioni iniziali:</h4>
+            <ul>
+                <li>L'aerogeneratore &egrave; in <strong>Produzione</strong> (sta generando elettricit&agrave;)</li>
+                <li>I cavi di potenza hanno raggiunto il <strong>limite di attorcigliamento</strong> in una direzione</li>
+                <li>Limite configurato: <strong>2,5 giri completi</strong> (900 gradi)</li>
+                <li>Deve essere eseguita un'operazione completa di distorcimento</li>
+            </ul>
+
+            <h4>Parametri di sistema:</h4>
+            <ul>
+                <li>Velocit&agrave; del vento: <strong>Superiore alla velocit&agrave; nominale</strong> (buone condizioni di produzione)</li>
+                <li>Potenza nominale dell'aerogeneratore: <strong>1,500 kW</strong></li>
+                <li>Consumo dei motori di imbardata: <strong>5 kW</strong></li>
+                <li>Prezzo di vendita dell'elettricit&agrave;: <strong>0.10 €/kWh</strong></li>
+                <li>Velocit&agrave; dei motori di imbardata: <strong>0.5 °/s</strong></li>
+            </ul>
+        </div>
+
+        <h2>Metodologia dell'esperimento</h2>
+
+        <p>L'esperimento richiede di determinare tre tempi critici e poi calcolare i costi associati:</p>
+
+        <div class="procedure-box">
+            <h3>📝 Compito 1: Osservare il tempo di disconnessione (cut-out)</h3>
+
+            <p>Quando l'aerogeneratore decide di avviare il distorcimento, deve prima disconnettersi in modo sicuro dalla rete elettrica.</p>
+
+            <h4>Procedura:</h4>
+            <ol>
+                <li>Configura il simulatore con le condizioni specificate</li>
+                <li>Attiva il processo di cut-out (disconnessione)</li>
+                <li>Usa i registratori a grafico (StripRecorders) per misurare il tempo</li>
+                <li>Registra il <strong>tempo dall'inizio del cut-out fino al momento in cui la potenza generata raggiunge 0 kW</strong></li>
+            </ol>
+
+            <div class="data-table">
+                <h4>Dati da registrare:</h4>
+                <table>
+                    <tr>
+                        <th>Variabile</th>
+                        <th>Valore</th>
+                    </tr>
+                    <tr>
+                        <td>Tempo di disconnessione (t_cutout)</td>
+                        <td>_______ secondi</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📝 Compito 2: Calcolare il tempo di distorcimento</h3>
+
+            <p>Una volta disconnessa, la gondola deve ruotare per distorcere i cavi.</p>
+
+            <h4>Calcolo teorico:</h4>
+            <div class="calculation-box">
+                <p><strong>Angolo totale da coprire:</strong></p>
+                <p>Se il limite &egrave; 2,5 giri in una direzione, dobbiamo ruotare 2,5 giri nella direzione opposta</p>
+                <p>Angolo = 2,5 giri × 360°/giro = 900 gradi</p>
+
+                <p><strong>Velocit&agrave; del motore:</strong> 0.5 °/s</p>
+
+                <p><strong>Tempo di distorcimento:</strong></p>
+                <p>t_distorcimento = Angolo totale / Velocit&agrave;</p>
+                <p>t_distorcimento = 900° / 0.5 °/s = <strong>1,800 secondi</strong> = <strong>30 minuti</strong></p>
+            </div>
+
+            <h4>Verifica sperimentale (opzionale):</h4>
+            <p>Puoi osservare questo processo nel simulatore modificando i parametri di velocit&agrave; di imbardata:</p>
+            <ul>
+                <li>Individua i parametri <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C5370616E6973685C44534153575453696D756C61746F725C446573656E72726F6C6C654361626C65732E68746D6C65/">'NacelleYawing.CWYawingSpeed'</a>
+                    e <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C5370616E6973685C44534153575453696D756C61746F725C446573656E72726F6C6C654361626C65732E68746D6C65/">'NacelleYawing.CCWYawingSpeed'</a></li>
+               <li>Impostali a 0.5 °/s</li>
+                <li>Osserva il tempo effettivo impiegato dall'intero processo</li>
+            </ul>
+
+            <div class="data-table">
+                <h4>Dati da registrare:</h4>
+                <table>
+                    <tr>
+                        <th>Variabile</th>
+                        <th>Valore calcolato</th>
+                        <th>Valore osservato (opzionale)</th>
+                    </tr>
+                    <tr>
+                        <td>Tempo di distorcimento (t_distorcimento)</td>
+                        <td>1,800 s (30 min)</td>
+                        <td>_______ secondi</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📝 Compito 3: Osservare il tempo di riconnessione (cut-in)</h3>
+
+            <p>Dopo aver completato il distorcimento, l'aerogeneratore deve riconnettersi alla rete e raggiungere la produzione stabile.</p>
+
+            <h4>Procedura:</h4>
+            <ol>
+                <li>Una volta completato il distorcimento, avvia il processo di cut-in</li>
+                <li>Usa gli StripRecorders per misurare il tempo</li>
+                <li>Registra il <strong>tempo dall'inizio del cut-in fino al raggiungimento della produzione stabile alla Potenza nominale</strong></li>
+            </ol>
+
+            <p>💡 <strong>Nota:</strong> Puoi utilizzare i dati dell'esperimento <a href="ComparisonofcutinindifferentWind.html">"Confronto del cut-in nelle diverse famiglie di aerogeneratori"</a> se hai gi&agrave; effettuato misurazioni con vento superiore alla velocit&agrave; nominale.</p>
+
+            <div class="data-table">
+                <h4>Dati da registrare:</h4>
+                <table>
+                    <tr>
+                        <th>Variabile</th>
+                        <th>Valore</th>
+                    </tr>
+                    <tr>
+                        <td>Tempo di riconnessione (t_cutin)</td>
+                        <td>_______ secondi</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <h2>Calcolo dei costi</h2>
+
+        <div class="important-note">
+            <h3>💶 Analisi economica</h3>
+
+            <p>Una volta ottenuti tutti i tempi, possiamo calcolare il costo totale dell'operazione di distorcimento.</p>
+
+            <h4>Tempo totale dell'operazione:</h4>
+            <div class="calculation-box">
+                <p>T_totale = t_cutout + t_distorcimento + t_cutin</p>
+                <p>T_totale = _____ s + 1,800 s + _____ s = _____ secondi</p>
+                <p>T_totale in ore = _____ s / 3,600 s/h = _____ ore</p>
+            </div>
+
+            <h4>Componenti del costo:</h4>
+
+            <h5>1. Produzione persa (mancato guadagno):</h5>
+            <div class="calculation-box">
+                <p><strong>Durante cut-out, distorcimento e cut-in:</strong></p>
+                <p>Energia che sarebbe stata generata = Potenza nominale × Tempo totale</p>
+                <p>E_persa = 1,500 kW × _____ h = _____ kWh</p>
+                <p></p>
+                <p>Mancato guadagno = E_persa × Prezzo</p>
+                <p>Costo_produzione_persa = _____ kWh × 0.10 €/kWh = <strong>_____ €</strong></p>
+            </div>
+
+            <h5>2. Consumo dei motori di imbardata (costo diretto):</h5>
+            <div class="calculation-box">
+                <p><strong>Solo durante il distorcimento:</strong></p>
+                <p>Energia consumata = Potenza del motore × Tempo di distorcimento</p>
+                <p>E_consumata = 5 kW × (1,800 s / 3,600 s/h) = 5 kW × 0.5 h = 2.5 kWh</p>
+                <p></p>
+                <p>Costo del consumo = E_consumata × Prezzo</p>
+                <p>Costo_motori = 2.5 kWh × 0.10 €/kWh = <strong>0.25 €</strong></p>
+            </div>
+
+            <h5>3. Costo totale:</h5>
+            <div class="calculation-box">
+                <p>Costo_totale = Costo_produzione_persa + Costo_motori</p>
+                <p>Costo_totale = _____ € + 0.25 € = <strong>_____ €</strong></p>
+            </div>
+        </div>
+
+        <h2>Modello di calcolo</h2>
+
+        <div class="data-table">
+            <h3>📊 Riepilogo dei risultati</h3>
+            <table>
+                <tr>
+                    <th colspan="2" style="text-align: center; background-color: #4caf50; color: white;">DATI MISURATI</th>
+                </tr>
+                <tr>
+                    <td>Tempo di cut-out (s)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Tempo di distorcimento (s)</td>
+                    <td>1,800</td>
+                </tr>
+                <tr>
+                    <td>Tempo di cut-in (s)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <th colspan="2" style="text-align: center; background-color: #2196f3; color: white;">TEMPI CALCOLATI</th>
+                </tr>
+                <tr>
+                    <td>Tempo totale dell'operazione (s)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Tempo totale dell'operazione (h)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <th colspan="2" style="text-align: center; background-color: #ff9800; color: white;">COSTI</th>
+                </tr>
+                <tr>
+                    <td>Energia persa (kWh)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Mancato guadagno (€)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Consumo dei motori (kWh)</td>
+                    <td>2.5</td>
+                </tr>
+                <tr>
+                    <td>Costo del consumo dei motori (€)</td>
+                    <td>0.25</td>
+                </tr>
+                <tr style="font-weight: bold; background-color: #ffeb3b;">
+                    <td>COSTO TOTALE (€)</td>
+                    <td>_______</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>Analisi e riflessione</h2>
+
+        <div class="learning-objective">
+            <h3>🤔 Domande per l'analisi</h3>
+            <ol>
+                <li><strong>Componente di costo dominante:</strong>
+                    <ul>
+                        <li>Qual &egrave; la componente di costo principale: la produzione persa o il consumo dei motori?</li>
+                        <li>In quale proporzione ciascuna contribuisce al costo totale?</li>
+                    </ul>
+                </li>
+                <li><strong>Impatto della velocit&agrave; del vento:</strong>
+                    <ul>
+                        <li>Come cambierebbe il costo se il distorcimento avvenisse con vento inferiore alla velocit&agrave; nominale?</li>
+                        <li>Sarebbe pi&ugrave; economico attendere condizioni di vento basso per distorcere?</li>
+                    </ul>
+                </li>
+                <li><strong>Frequenza del distorcimento:</strong>
+                    <ul>
+                        <li>Se il pattern del vento causa un distorcimento ogni settimana, quale sarebbe il costo annuo?</li>
+                        <li>Quale percentuale della produzione annua rappresenterebbe?</li>
+                    </ul>
+                </li>
+                <li><strong>Ottimizzazione:</strong>
+                    <ul>
+                        <li>Quali strategie potrebbero ridurre questo costo?</li>
+                        <li>Varrebbe la pena aumentare il limite di attorcigliamento consentito? Quali rischi comporterebbe?</li>
+                        <li>Motori di imbardata pi&ugrave; veloci sarebbero vantaggiosi? Quali considerazioni andrebbero fatte?</li>
+                    </ul>
+                </li>
+                <li><strong>Confronto tra tecnologie:</strong>
+                    <ul>
+                        <li>Questo costo &egrave; lo stesso per tutti i tipi di aerogeneratori (DSAS, RRC, DFIG)?</li>
+                        <li>Quali differenze potrebbero esistere nei tempi di cut-out e cut-in tra le tecnologie?</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Considerazioni pratiche</h2>
+
+        <div class="didactic-box">
+            <h3>🔧 Aspetti operativi nei parchi eolici reali</h3>
+            <ul>
+                <li><strong>Pianificazione intelligente:</strong> I moderni sistemi SCADA possono pianificare le operazioni di distorcimento durante i periodi di bassa produzione (es. venti notturni deboli)</li>
+                <li><strong>Previsioni meteorologiche:</strong> Le previsioni vengono usate per evitare il distorcimento poco prima di periodi con venti ottimali</li>
+                <li><strong>Monitoraggio continuo:</strong> Sistemi di allerta precoce quando ci si avvicina al limite di attorcigliamento</li>
+                <li><strong>Strategie preventive:</strong> Alcuni controllori cercano di bilanciare le rotazioni in entrambe le direzioni per minimizzare l'accumulo</li>
+                <li><strong>Limiti adattativi:</strong> In alcuni progetti, il limite di giri pu&ograve; essere regolato in base alle condizioni operative</li>
+            </ul>
+        </div>
+
+        <h2>Conclusioni</h2>
+
+        <div class="important-note">
+            <h3>📌 Punti chiave</h3>
+            <ul>
+                <li>Il distorcimento dei cavi ha un <strong>costo economico significativo</strong>, principalmente dovuto alla produzione persa</li>
+                <li>Il costo &egrave; molto pi&ugrave; elevato quando si verifica durante condizioni di vento ottimali</li>
+                <li>La componente del <strong>tempo di distorcimento</strong> &egrave; la parte pi&ugrave; lunga dell'intero processo</li>
+                <li>Il consumo dei motori di imbardata &egrave; relativamente piccolo rispetto alla produzione persa</li>
+                <li>Una buona <strong>strategia di gestione</strong> pu&ograve; minimizzare significativamente questi costi</li>
+                <li>Questo &egrave; un esempio di come decisioni operative apparentemente semplici abbiano un <strong>impatto economico diretto</strong> su un parco eolico</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

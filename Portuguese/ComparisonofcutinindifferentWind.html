@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparação do arranque em diferentes famílias de aerogeradores</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Experimento de comparação do processo de arranque (cut-in) em diferentes famílias de aerogeradores">
+    <meta name="keywords" content="cut-in, arranque, DSAS, RRC, DFIG, velocidade do vento, potência nominal">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header { background-color: #EFEFEF; }
+        body { font-size: 15px; line-height: 1.6; }
+        #topic_content { }
+        h1 { font-size: 28px; line-height: 1.3; }
+        h2 { font-size: 23px; line-height: 1.4; margin-top: 25px; margin-bottom: 15px; }
+        h3 { font-size: 20px; line-height: 1.4; }
+        h4 { font-size: 18px; line-height: 1.4; margin-top: 15px; }
+        p, li { font-size: 16px; margin-bottom: 12px; }
+        .learning-objective { background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 18px; margin: 18px 0; }
+        .didactic-box { background-color: #f0f8ff; border-left: 4px solid #0066cc; padding: 18px; margin: 18px 0; }
+        .procedure-box { background-color: #e8f5e9; border-left: 4px solid #4caf50; padding: 18px; margin: 18px 0; }
+        .important-note { background-color: #ffe6e6; border-left: 4px solid #cc0000; padding: 18px; margin: 18px 0; }
+        .key-concept { font-weight: bold; color: #0066cc; }
+        img { max-width: 100%; height: auto; margin: 15px 0; display: block; }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("ComparisonofcutinindifferentWind");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Comparação do arranque em diferentes famílias de aerogeradores</h1>
+        </div>
+        <div id="topic_header_nav">
+            <a href="WhythebladesinaWindTurbineturn.html"><img src="img/arrow_left.png" alt="Anterior"/></a>
+            <a href="ComparisonofPowervsWindcurvesofW.html"><img src="img/arrow_right.png" alt="Seguinte"/></a>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Objetivos de aprendizagem</h3>
+            <p>Ao concluir este experimento, você será capaz de:</p>
+            <ul>
+                <li>Compreender o processo de arranque (cut-in) de um aerogerador</li>
+                <li>Identificar as fases do processo de conexão à rede elétrica</li>
+                <li>Comparar os tempos e procedimentos de arranque entre as famílias DSAS, RRC e DFIG</li>
+                <li>Analisar como a velocidade do vento afeta o processo de arranque</li>
+                <li>Entender os requisitos de sincronização com a rede elétrica</li>
+            </ul>
+        </div>
+
+        <h2>Introdução: O que é o cut-in?</h2>
+
+        <div class="didactic-box">
+            <h3>🔌 O processo de arranque</h3>
+            <p>O <span class="key-concept">cut-in</span> (arranque ou posta em marcha) é o processo mediante o qual um aerogerador parado começa a produzir energia elétrica e se conecta à rede.</p>
+            <p>Este processo não é instantâneo e envolve várias etapas:</p>
+            <ol>
+                <li><strong>Detecção de vento suficiente:</strong> O sistema verifica que a velocidade do vento supera o mínimo operacional</li>
+                <li><strong>Orientação da nacele:</strong> A nacele deve estar alinhada com o vento</li>
+                <li><strong>Aceleração do rotor:</strong> As pás começam a girar e o rotor acelera</li>
+                <li><strong>Sincronização:</strong> O gerador deve alcançar condições compatíveis com a rede</li>
+                <li><strong>Conexão:</strong> O gerador se conecta à rede e começa a entregar potência</li>
+                <li><strong>Rampa de potência:</strong> A potência sobe progressivamente até o nível que corresponde ao vento disponível</li>
+            </ol>
+        </div>
+
+        <h2>Procedimento do experimento</h2>
+
+        <div class="procedure-box">
+            <h3>📝 Preparação para cada família</h3>
+            <p>Para cada família de aerogeradores (DSAS, RRC, DFIG), realize o seguinte:</p>
+            <ol>
+                <li>Abra o simulador correspondente:
+                    <ul>
+                        <li><a href="acmsl://ldp%20-c%20dsas/">Simulador DSAS</a></li>
+                        <li><a href="acmsl://ldp%20-c%20rrc/">Simulador RRC</a></li>
+                        <li><a href="acmsl://ldp%20-c%20dfig/">Simulador DFIG</a></li>
+                    </ul>
+                </li>
+                <li>Configure uma velocidade de vento constante (comece com um valor moderado, por exemplo, 8-10 m/s)</li>
+                <li>Certifique-se de que o aerogerador está em estado parado (desconectado da rede)</li>
+                <li>Inicie o processo de cut-in</li>
+                <li>Observe e registre as variáveis chave usando os registradores gráficos (StripRecorders)</li>
+            </ol>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📊 Variáveis a observar</h3>
+            <p>Durante o processo de arranque, monitore:</p>
+            <ul>
+                <li><strong>Velocidade de rotação do rotor (rpm):</strong> Como evolui desde 0 até a velocidade operacional</li>
+                <li><strong>Potência gerada (kW):</strong> Quando começa a entregar potência e como sobe</li>
+                <li><strong>Ângulo de pitch das pás (graus):</strong> Como o sistema posiciona as pás</li>
+                <li><strong>Tempo total do processo:</strong> Desde o início do cut-in até potência estável</li>
+                <li><strong>Corrente do gerador:</strong> Observe possíveis picos durante a conexão</li>
+            </ul>
+        </div>
+
+        <h2>Comparação entre tecnologias</h2>
+
+        <div class="didactic-box">
+            <h3>🔍 Aspectos a comparar</h3>
+            <p>Para cada família, registre e compare:</p>
+            <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                <tr style="background-color: #333; color: white;">
+                    <th style="padding: 12px; border: 1px solid #999;">Parâmetro</th>
+                    <th style="padding: 12px; border: 1px solid #999;">DSAS</th>
+                    <th style="padding: 12px; border: 1px solid #999;">RRC</th>
+                    <th style="padding: 12px; border: 1px solid #999;">DFIG</th>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;">Tempo total de arranque (s)</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;">Velocidade do vento mínima de arranque (m/s)</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;">Pico de corrente na conexão</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;">Método de sincronização</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                    <td style="padding: 10px; border: 1px solid #999;">_______</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>Ensaio a diferentes velocidades de vento</h2>
+
+        <div class="procedure-box">
+            <h3>🌬️ Variação das condições</h3>
+            <p>Repita o experimento de arranque para cada família em diferentes condições de vento:</p>
+            <ul>
+                <li><strong>Vento baixo:</strong> Próximo à velocidade mínima de cut-in</li>
+                <li><strong>Vento médio:</strong> Velocidade intermédia</li>
+                <li><strong>Vento alto:</strong> Próximo ou acima da velocidade nominal</li>
+            </ul>
+            <p>Para cada caso, registre:</p>
+            <ul>
+                <li>O tempo total de arranque</li>
+                <li>Se o arranque é possível ou não</li>
+                <li>A potência alcançada após estabilização</li>
+            </ul>
+        </div>
+
+        <h2>Análise e reflexão</h2>
+
+        <div class="learning-objective">
+            <h3>📝 Perguntas de análise</h3>
+            <ol>
+                <li><strong>Sobre o processo de arranque:</strong>
+                    <ul>
+                        <li>Qual família tem o arranque mais rápido? Por quê?</li>
+                        <li>Qual família mostra os maiores picos de corrente na conexão? Por quê?</li>
+                        <li>Como influencia o tipo de gerador no processo de sincronização?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre o efeito do vento:</strong>
+                    <ul>
+                        <li>Como afeta a velocidade do vento ao tempo de arranque?</li>
+                        <li>Existe uma velocidade "ótima" para o arranque? Qual seria?</li>
+                        <li>Que acontece se se tenta arrancar a uma velocidade de vento muito baixa?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre implicações práticas:</strong>
+                    <ul>
+                        <li>Por que é importante minimizar o tempo de arranque?</li>
+                        <li>Como afetam os picos de corrente à rede elétrica?</li>
+                        <li>Que estratégias usa cada tecnologia para suavizar a conexão?</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Conceitos-chave</h2>
+
+        <div class="didactic-box">
+            <h3>📌 Resumo</h3>
+            <ul>
+                <li>O <strong>cut-in</strong> é um processo com múltiplas etapas que vai desde o rotor parado até a produção estável</li>
+                <li>Cada família de aerogeradores tem um procedimento de arranque diferente</li>
+                <li>A <strong>sincronização</strong> com a rede é um requisito fundamental</li>
+                <li>O tipo de gerador determina em grande medida as características do arranque</li>
+                <li>Os aerogeradores DFIG geralmente oferecem o arranque mais suave e controlado</li>
+                <li>A velocidade do vento afeta tanto o tempo de arranque como a viabilidade do mesmo</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

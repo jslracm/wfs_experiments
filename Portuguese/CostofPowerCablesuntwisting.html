@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custo do desenrolamento dos cabos de potência</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Experimento para calcular o custo econômico das operações de desenrolamento de cabos">
+    <meta name="keywords" content="desenrolamento, cabos, yaw, custo, produção perdida, aerogerador">
+    
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+    
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+        
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        #topic_content {
+            /* Unificado en base.css */
+        }
+        
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+        }
+        
+        h2 {
+            font-size: 23px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+        
+        h4 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-top: 15px;
+        }
+        
+        p, li {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .procedure-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .calculation-box {
+            background-color: #f9f9f9;
+            border: 2px solid #666;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .data-table {
+            background-color: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        th, td {
+            padding: 10px;
+            border: 1px solid #999;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #ddd;
+            font-weight: bold;
+        }
+    </style>
+    
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("CostofPowerCablesuntwisting");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Custo do desenrolamento dos cabos de potência</h1>
+        </div>
+        
+        <div id="topic_header_nav">
+            <a href="ObservationoftheNacelleYawoperat.html"><img src="img/arrow_left.png" alt="Anterior"/></a>
+            <a href="Responsetowindgusts.html"><img src="img/arrow_right.png" alt="Seguinte"/></a>
+        </div>
+        
+        <div class="clear"></div>
+    </div>
+    
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Objetivos de aprendizagem</h3>
+            <p>Ao completar este experimento, você será capaz de:</p>
+            <ul>
+                <li>Compreender por que o desenrolamento de cabos tem um custo econômico significativo</li>
+                <li>Calcular o tempo total de uma operação de desenrolamento completa</li>
+                <li>Estimar as perdas de produção associadas a este processo</li>
+                <li>Analisar os componentes do custo: produção perdida vs consumo de motores</li>
+                <li>Avaliar estratégias para minimizar o impacto econômico do desenrolamento</li>
+            </ul>
+        </div>
+
+        <h2>Introdução: Por que existe um custo?</h2>
+        
+        <div class="didactic-box">
+            <h3>💰 O problema econômico do desenrolamento</h3>
+            <p>Como vimos no experimento anterior, os cabos de potência se enrolam progressivamente à medida que a nacele gira seguindo as mudanças de direção do vento. Quando se atinge o limite de enrolamento, o aerogerador deve executar uma <span class="key-concept">operação de desenrolamento</span>.</p>
+            
+            <p>Esta operação tem vários componentes de custo:</p>
+            <ul>
+                <li><strong>Desconexão da rede (cut-out):</strong> Durante esta fase não se gera eletricidade</li>
+                <li><strong>Giro de desenrolamento:</strong> A nacele deve girar várias voltas completas, processo que leva tempo</li>
+                <li><strong>Reconexão à rede (cut-in):</strong> Requer tempo adicional até alcançar produção estável</li>
+                <li><strong>Consumo dos motores de yaw:</strong> Estes motores consomem energia durante o processo</li>
+            </ul>
+            
+            <p>O <strong>objetivo deste experimento</strong> é quantificar estes custos em termos econômicos.</p>
+        </div>
+
+        <h2>Formulação do problema</h2>
+        
+        <div class="important-note">
+            <h3>📋 Cenário de análise</h3>
+            <p>Consideraremos o seguinte cenário realista:</p>
+            
+            <h4>Condições iniciais:</h4>
+            <ul>
+                <li>O aerogerador está em <strong>Produção</strong> (gerando eletricidade)</li>
+                <li>Os cabos de potência atingiram o <strong>limite de enrolamento</strong> numa direção</li>
+                <li>Limite configurado: <strong>2,5 voltas completas</strong> (900 graus)</li>
+                <li>É necessário executar uma operação completa de desenrolamento</li>
+            </ul>
+            
+            <h4>Parâmetros do sistema:</h4>
+            <ul>
+                <li>Velocidade do vento: <strong>Acima da velocidade nominal</strong> (boas condições de produção)</li>
+                <li>Potência Nominal do aerogerador: <strong>1.500 kW</strong></li>
+                <li>Consumo dos motores de yaw: <strong>5 kW</strong></li>
+                <li>Preço de venda da eletricidade: <strong>0,10 €/kWh</strong></li>
+                <li>Velocidade dos motores de yaw: <strong>0,5 °/s</strong></li>
+            </ul>
+        </div>
+
+        <h2>Metodologia do experimento</h2>
+        
+        <p>O experimento requer que você determine três tempos críticos e depois calcule os custos associados:</p>
+
+        <div class="procedure-box">
+            <h3>📝 Tarefa 1: Observar o tempo de desconexão (cut-out)</h3>
+            
+            <p>Quando o aerogerador decide iniciar o desenrolamento, primeiro deve desconectar-se da rede elétrica de forma segura.</p>
+            
+            <h4>Procedimento:</h4>
+            <ol>
+                <li>Configure o simulador com as condições especificadas</li>
+                <li>Ative o processo de cut-out (desconexão)</li>
+                <li>Utilize os registradores gráficos (StripRecorders) para medir o tempo</li>
+                <li>Registre o <strong>tempo desde o início do cut-out até que a potência gerada chegue a 0 kW</strong></li>
+            </ol>
+            
+            <div class="data-table">
+                <h4>Dados a registrar:</h4>
+                <table>
+                    <tr>
+                        <th>Variável</th>
+                        <th>Valor</th>
+                    </tr>
+                    <tr>
+                        <td>Tempo de desconexão (t_cutout)</td>
+                        <td>_______ segundos</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📝 Tarefa 2: Calcular o tempo de desenrolamento</h3>
+            
+            <p>Uma vez desconectado, a nacele deve girar para desenrolar os cabos.</p>
+            
+            <h4>Cálculo teórico:</h4>
+            <div class="calculation-box">
+                <p><strong>Ângulo total a percorrer:</strong></p>
+                <p>Se o limite é 2,5 voltas num sentido, devemos girar 2,5 voltas no sentido contrário</p>
+                <p>Ângulo = 2,5 voltas × 360°/volta = 900 graus</p>
+                
+                <p><strong>Velocidade dos motores:</strong> 0,5 °/s</p>
+                
+                <p><strong>Tempo de desenrolamento:</strong></p>
+                <p>t_desenrolamento = Ângulo total / Velocidade</p>
+                <p>t_desenrolamento = 900° / 0,5 °/s = <strong>1.800 segundos</strong> = <strong>30 minutos</strong></p>
+            </div>
+            
+            <h4>Verificação experimental (opcional):</h4>
+            <p>Pode observar este processo no simulador se modificar os parâmetros de velocidade de yaw:</p>
+            <ul>
+                <li>Localize os parâmetros <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C5370616E6973685C44534153575453696D756C61746F725C446573656E72726F6C6C654361626C65732E68746D6C65/">'NacelleYawing.CWYawingSpeed'</a> 
+                    e <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C5370616E6973685C44534153575453696D756C61746F725C446573656E72726F6C6C654361626C65732E68746D6C65/">'NacelleYawing.CCWYawingSpeed'</a></li>
+               <li>Configure-os a 0,5 °/s</li>
+                <li>Observe o tempo real que o processo completo demora</li>
+            </ul>
+            
+            <div class="data-table">
+                <h4>Dados a registrar:</h4>
+                <table>
+                    <tr>
+                        <th>Variável</th>
+                        <th>Valor calculado</th>
+                        <th>Valor observado (opcional)</th>
+                    </tr>
+                    <tr>
+                        <td>Tempo de desenrolamento (t_desenrol)</td>
+                        <td>1.800 s (30 min)</td>
+                        <td>_______ segundos</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="procedure-box">
+            <h3>📝 Tarefa 3: Observar o tempo de reconexão (cut-in)</h3>
+            
+            <p>Após completar o desenrolamento, o aerogerador deve voltar a conectar-se à rede e alcançar produção estável.</p>
+            
+            <h4>Procedimento:</h4>
+            <ol>
+                <li>Uma vez completado o desenrolamento, inicie o processo de cut-in</li>
+                <li>Utilize os StripRecorders para medir o tempo</li>
+                <li>Registre o <strong>tempo desde o início do cut-in até que se alcance produção estável à Potência Nominal</strong></li>
+            </ol>
+            
+            <p>💡 <strong>Nota:</strong> Pode aproveitar os dados do experimento <a href="ComparisonofcutinindifferentWind.html">"Comparação de cut-in em diferentes famílias de aerogeradores"</a> se já realizou medições com vento acima da velocidade nominal.</p>
+            
+            <div class="data-table">
+                <h4>Dados a registrar:</h4>
+                <table>
+                    <tr>
+                        <th>Variável</th>
+                        <th>Valor</th>
+                    </tr>
+                    <tr>
+                        <td>Tempo de reconexão (t_cutin)</td>
+                        <td>_______ segundos</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <h2>Cálculo de custos</h2>
+        
+        <div class="important-note">
+            <h3>💶 Análise econômica</h3>
+            
+            <p>Uma vez obtidos todos os tempos, podemos calcular o custo total da operação de desenrolamento.</p>
+            
+            <h4>Tempo total da operação:</h4>
+            <div class="calculation-box">
+                <p>T_total = t_cutout + t_desenrol + t_cutin</p>
+                <p>T_total = _____ s + 1.800 s + _____ s = _____ segundos</p>
+                <p>T_total em horas = _____ s / 3.600 s/h = _____ horas</p>
+            </div>
+            
+            <h4>Componentes do custo:</h4>
+            
+            <h5>1. Produção perdida (receitas não obtidas):</h5>
+            <div class="calculation-box">
+                <p><strong>Durante cut-out, desenrolamento e cut-in:</strong></p>
+                <p>Energia que teria sido gerada = Potência Nominal × Tempo total</p>
+                <p>E_perdida = 1.500 kW × _____ h = _____ kWh</p>
+                <p></p>
+                <p>Receitas perdidas = E_perdida × Preço</p>
+                <p>Custo_produção_perdida = _____ kWh × 0,10 €/kWh = <strong>_____ €</strong></p>
+            </div>
+            
+            <h5>2. Consumo dos motores de yaw (custo direto):</h5>
+            <div class="calculation-box">
+                <p><strong>Apenas durante o desenrolamento:</strong></p>
+                <p>Energia consumida = Potência motores × Tempo desenrolamento</p>
+                <p>E_consumida = 5 kW × (1.800 s / 3.600 s/h) = 5 kW × 0,5 h = 2,5 kWh</p>
+                <p></p>
+                <p>Custo do consumo = E_consumida × Preço</p>
+                <p>Custo_motores = 2,5 kWh × 0,10 €/kWh = <strong>0,25 €</strong></p>
+            </div>
+            
+            <h5>3. Custo total:</h5>
+            <div class="calculation-box">
+                <p>Custo_total = Custo_produção_perdida + Custo_motores</p>
+                <p>Custo_total = _____ € + 0,25 € = <strong>_____ €</strong></p>
+            </div>
+        </div>
+
+        <h2>Modelo de cálculo</h2>
+        
+        <div class="data-table">
+            <h3>📊 Resumo de resultados</h3>
+            <table>
+                <tr>
+                    <th colspan="2" style="text-align: center; background-color: #4caf50; color: white;">DADOS MEDIDOS</th>
+                </tr>
+                <tr>
+                    <td>Tempo de cut-out (s)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Tempo de desenrolamento (s)</td>
+                    <td>1.800</td>
+                </tr>
+                <tr>
+                    <td>Tempo de cut-in (s)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <th colspan="2" style="text-align: center; background-color: #2196f3; color: white;">TEMPOS CALCULADOS</th>
+                </tr>
+                <tr>
+                    <td>Tempo total da operação (s)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Tempo total da operação (h)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <th colspan="2" style="text-align: center; background-color: #ff9800; color: white;">CUSTOS</th>
+                </tr>
+                <tr>
+                    <td>Energia perdida (kWh)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Receitas perdidas (€)</td>
+                    <td>_______</td>
+                </tr>
+                <tr>
+                    <td>Consumo motores (kWh)</td>
+                    <td>2,5</td>
+                </tr>
+                <tr>
+                    <td>Custo consumo motores (€)</td>
+                    <td>0,25</td>
+                </tr>
+                <tr style="font-weight: bold; background-color: #ffeb3b;">
+                    <td>CUSTO TOTAL (€)</td>
+                    <td>_______</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>Análise e reflexão</h2>
+        
+        <div class="learning-objective">
+            <h3>🤔 Perguntas para análise</h3>
+            <ol>
+                <li><strong>Componente dominante do custo:</strong>
+                    <ul>
+                        <li>Qual é o componente principal do custo: a produção perdida ou o consumo de motores?</li>
+                        <li>Em que proporção contribui cada um para o custo total?</li>
+                    </ul>
+                </li>
+                <li><strong>Impacto da velocidade do vento:</strong>
+                    <ul>
+                        <li>Como mudaria o custo se o desenrolamento ocorresse com vento abaixo da velocidade nominal?</li>
+                        <li>Seria mais econômico esperar por condições de vento fraco para desenrolar?</li>
+                    </ul>
+                </li>
+                <li><strong>Frequência de desenrolamento:</strong>
+                    <ul>
+                        <li>Se o padrão de ventos provoca um desenrolamento por semana, qual seria o custo anual?</li>
+                        <li>Que percentagem da produção anual representaria?</li>
+                    </ul>
+                </li>
+                <li><strong>Otimização:</strong>
+                    <ul>
+                        <li>Que estratégias poderiam reduzir este custo?</li>
+                        <li>Valeria a pena aumentar o limite de voltas permitidas? Que riscos implicaria?</li>
+                        <li>Seria benéfico ter motores de yaw mais rápidos? Que considerações haveria que fazer?</li>
+                    </ul>
+                </li>
+                <li><strong>Comparação entre tecnologias:</strong>
+                    <ul>
+                        <li>Este custo é igual para todos os tipos de aerogeradores (DSAS, RRC, DFIG)?</li>
+                        <li>Que diferenças poderiam existir nos tempos de cut-out e cut-in entre tecnologias?</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Considerações práticas</h2>
+        
+        <div class="didactic-box">
+            <h3>🔧 Aspetos operacionais em parques eólicos reais</h3>
+            <ul>
+                <li><strong>Planeamento inteligente:</strong> Os sistemas SCADA modernos podem planear desenrolamentos durante períodos de baixa produção (ventos fracos noturnos, por exemplo)</li>
+                <li><strong>Previsão meteorológica:</strong> Utilizam-se previsões para evitar desenrolar imediatamente antes de períodos de ventos ótimos</li>
+                <li><strong>Monitorização contínua:</strong> Sistemas de alarme precoce quando se aproxima o limite de enrolamento</li>
+                <li><strong>Estratégias preventivas:</strong> Alguns controladores tentam equilibrar os giros em ambas as direções para minimizar a acumulação</li>
+                <li><strong>Limites adaptativos:</strong> Em alguns projetos, o limite de voltas pode ser ajustado conforme as condições operacionais</li>
+            </ul>
+        </div>
+
+        <h2>Conclusões</h2>
+        
+        <div class="important-note">
+            <h3>📌 Pontos-chave</h3>
+            <ul>
+                <li>O desenrolamento de cabos tem um <strong>custo econômico significativo</strong>, principalmente por produção perdida</li>
+                <li>O custo é muito maior quando ocorre durante condições ótimas de vento</li>
+                <li>O componente de <strong>tempo de desenrolamento</strong> é o mais longo de todo o processo</li>
+                <li>O consumo dos motores de yaw é relativamente pequeño comparado com a produção perdida</li>
+                <li>Uma boa <strong>estratégia de gestão</strong> pode minimizar significativamente estes custos</li>
+                <li>Este é um exemplo de como decisões operacionais aparentemente simples têm <strong>impacto econômico direto</strong> num parque eólico</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

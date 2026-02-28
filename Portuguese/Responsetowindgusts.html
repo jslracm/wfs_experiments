@@ -1,0 +1,569 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resposta a rajadas de vento</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Análise do comportamento de diferentes famílias de aerogeradores perante rajadas de vento">
+    <meta name="keywords" content="rajadas, wind gusts, pitch, turbulência, momento inércia, flicker, DSAS, RRC, DFIG">
+    
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+    
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+        
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        
+        #topic_content {
+            /* Unificado en base.css */
+        }
+        
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+        }
+        
+        h2 {
+            font-size: 23px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+        
+        h4 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-top: 15px;
+        }
+        
+        p, li {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .technology-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .technology-name {
+            font-weight: bold;
+            color: #4caf50;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            display: block;
+        }
+    </style>
+    
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("Responsetowindgusts");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Resposta a rajadas de vento</h1>
+        </div>
+        
+        <div id="topic_header_nav">
+            <a href="CostofPowerCablesuntwisting.html"><img src="img/arrow_left.png" alt="Anterior"/></a>
+            <a href="DifferencesintheElectricGenerato.html"><img src="img/arrow_right.png" alt="Seguinte"/></a>
+        </div>
+        
+        <div class="clear"></div>
+    </div>
+    
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Objetivos de aprendizagem</h3>
+            <p>Ao completar este experimento, você será capaz de:</p>
+            <ul>
+                <li>Compreender a natureza das rajadas de vento e a sua modelização</li>
+                <li>Identificar os desafios que as rajadas representam para o funcionamento de um aerogerador</li>
+                <li>Analisar as diferentes estratégias de resposta segundo a tecnologia do aerogerador</li>
+                <li>Avaliar o papel do momento de inércia do rotor como armazenamento de energia</li>
+                <li>Comparar o comportamento das famílias DSAS, RRC e DFIG perante rajadas</li>
+            </ul>
+        </div>
+
+        <h2>Introdução: O vento como fenômeno complexo</h2>
+    
+        <div class="didactic-box">
+            <h3>🌪️ Características do vento real</h3>
+            <p>O vento é um <span class="key-concept">fenômeno atmosférico complexo</span> e difícil de modelar com precisão. Na prática, para o projeto e análise de aerogeradores, consideram-se três parâmetros fundamentais:</p>
+            <ul>
+                <li><strong>Direção:</strong> Para onde sopra o vento (ex: Norte, Sudoeste, etc.)</li>
+                <li><strong>Velocidade média:</strong> A velocidade média num período de tempo (tipicamente 10 minutos)</li>
+                <li><strong>Turbulência:</strong> As variações rápidas e irregulares de velocidade e direção sobrepostas à velocidade média</li>
+            </ul>
+            
+            <p>Do ponto de vista do dimensionamento estrutural e operacional dos aerogeradores, estas características simplificam-se em duas categorias principais:</p>
+            <ul>
+                <li><span class="key-concept">Vento médio:</span> Condições relativamente estáveis</li>
+                <li><span class="key-concept">Rajadas de vento:</span> Mudanças bruscas e significativas de velocidade</li>
+            </ul>
+        </div>
+
+        <h2>Caracterização das rajadas de vento</h2>
+        
+        <p>As <span class="key-concept">rajadas de vento</span> caracterizam-se por vários parâmetros:</p>
+
+        <div class="didactic-box">
+            <h3>📊 Parâmetros de uma rajada</h3>
+            <ul>
+                <li><strong>Velocidade máxima:</strong> O pico de velocidade alcançado durante a rajada</li>
+                <li><strong>Velocidade mínima:</strong> O vale de velocidade (pode ser inferior à velocidade média prévia)</li>
+                <li><strong>Amplitude:</strong> A diferença entre velocidade máxima e mínima</li>
+                <li><strong>Taxa máxima de variação:</strong> A rapidez com que muda a velocidade do vento (m/s²)</li>
+                <li><strong>Duração:</strong> O tempo que dura a rajada</li>
+            </ul>
+        </div>
+
+        <h3>Modelo padrão de rajada para comparações</h3>
+        
+        <p>Para comparar o comportamento de diferentes aerogeradores, utiliza-se um modelo de rajada padronizado que permite realizar ensaios reproduzíveis:</p>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <img alt="Modelo de rajada de vento para DFIG" src="lib/DFIG%20WindGust%20Def%20120x4.jpg">
+            <p style="font-style: italic; font-size: 14px;">Figura 1: Modelo típico de rajada de vento utilizado para ensaios comparativos</p>
+        </div>
+
+        <p>Este modelo representa uma rajada idealizada com forma de rampa, caracterizada por:</p>
+        <ul>
+            <li>Uma velocidade inicial estável</li>
+            <li>Um incremento linear de velocidade (rampa ascendente)</li>
+            <li>Um período de velocidade máxima sustentada</li>
+            <li>Um descenso linear de velocidade (rampa descendente)</li>
+            <li>Retorno a condições estáveis</li>
+        </ul>
+
+        <h2>O desafio das rajadas</h2>
+        
+        <div class="important-note">
+            <h3>⚠️ Problemáticas associadas às rajadas</h3>
+            <p>As rajadas de vento colocam dois problemas principais que o aerogerador deve resolver:</p>
+            
+            <h4>1. Estabilidade do trem de potência (Drive Train)</h4>
+            <ul>
+                <li>As mudanças bruscas de velocidade do vento geram <strong>cargas dinâmicas</strong> sobre todo o sistema mecânico</li>
+                <li>Podem provocar <strong>oscilações torcionais</strong> no eixo principal</li>
+                <li>Aceleram o <strong>desgaste de componentes</strong> (rolamentos, engrenagens)</li>
+                <li>Em casos extremos, podem causar <strong>danos estruturais</strong></li>
+            </ul>
+            
+            <h4>2. Qualidade da potência entregue à rede</h4>
+            <ul>
+                <li>As variações de velocidade do rotor traduzem-se em <strong>flutuações de potência</strong></li>
+                <li>Estas flutuações podem causar <strong>variações de tensão</strong> na rede elétrica</li>
+                <li>Problema do <span class="key-concept">"flicker"</span>: variações percetíveis na intensidade luminosa das lâmpadas ligadas à rede</li>
+                <li>Impacto na <strong>qualidade do serviço elétrico</strong> para outros consumidores</li>
+            </ul>
+        </div>
+
+        <h2>Estratégias gerais de resposta</h2>
+        
+        <div class="didactic-box">
+            <h3>🛠️ Mecanismos de compensação</h3>
+            <p>Em geral, a compensação de mudanças na velocidade do vento realiza-se mediante o <span class="key-concept">ajuste do ângulo de pitch das pás</span>. No entanto, quando se trata de rajadas:</p>
+            
+            <div class="important-note">
+                <p><strong>Limitação fundamental:</strong> O mecanismo de pitch pode <strong>não ser suficientemente rápido</strong> para compensar as mudanças bruscas de velocidade características das rajadas.</p>
+            </div>
+            
+            <p>Por esta razão, diferentes famílias de aerogeradores desenvolveram <strong>mecanismos adicionais</strong> para gerir as rajadas, especialmente focados em:</p>
+            <ul>
+                <li>Manter a estabilidade do trem de potência</li>
+                <li>Garantir a qualidade da potência entregue à rede</li>
+            </ul>
+        </div>
+
+        <h2>Resposta segundo a família de aerogerador</h2>
+        
+        <p>A seguir descreve-se como cada tecnologia aborda o problema das rajadas:</p>
+
+        <div class="technology-box">
+            <h3>⚙️ Aerogeradores de primeira geração: Pitch fixo e perda aerodinâmica</h3>
+            <p class="technology-name">Tecnologia: Gerador de gaiola de esquilo + Pitch fixo + Stall passivo</p>
+            
+            <h4>Características:</h4>
+            <ul>
+                <li>Pás com ângulo de pitch <strong>fixo</strong> (não ajustável)</li>
+                <li>Gerador de <strong>gaiola de esquilo</strong> ligado diretamente à rede</li>
+                <li>Controlo passivo por <strong>perda aerodinâmica (stall)</strong></li>
+            </ul>
+            
+            <h4>Mecanismo de resposta a rajadas:</h4>
+            <p>A estabilidade do trem de potência obtém-se mediante o <strong>projeto aerodinâmico das pás</strong>:</p>
+            <ul>
+                <li>Quando a velocidade do vento ultrapassa a velocidade nominal, as pás entram em <strong>perda aerodinâmica (stall)</strong></li>
+                <li>Em stall, o fluxo de ar desprende-se da superfície da pá</li>
+                <li>Isto provoca uma <strong>redução automática</strong> da potência captada do vento</li>
+                <li>Atua como um "limitador natural" de potência</li>
+            </ul>
+            
+            <p>📚 Ver curva característica em: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C506F77657276657273757377696E646F6666696369616C63757276652E68746D6C65/">'Fixed-Pitch Power vs Wind Speed'</a></p>
+           
+            <h4>Controlo de velocidade de rotação:</h4>
+            <p>As rpm do trem de potência são controladas pelas características do <strong>gerador de gaiola de esquilo</strong> ligado diretamente à rede:</p>
+            <ul>
+                <li>A velocidade de rotação mantém-se muito próxima da <strong>velocidade síncrona</strong> do gerador</li>
+                <li>Variação típica: não mais de 1% da velocidade síncrona</li>
+                <li>📚 Mais informação: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C496E746F64756374696F6E746F746865496E64756374696F6E4D616368696E652E68746D6C65/">Introdução às máquinas de indução</a> e 
+                    <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C47656E657261746F726368617261637465726973746963732E68746D6C65/">Características do gerador</a></li>
+
+            </ul>
+            
+            <div class="important-note">
+                <h4>⚠️ Limitações desta tecnologia:</h4>
+                <ul>
+                    <li><strong>Potência entregue variável:</strong> Acima da velocidade nominal, a potência <strong>diminui</strong> em vez de manter-se constante</li>
+                    <li><strong>Cargas sobre a torre:</strong> O fenômeno de stall incrementa as <strong>forças horizontais</strong> que a torre deve suportar</li>
+                    <li><strong>Eficiência reduzida:</strong> Em condições de vento forte, não se aproveita todo o potencial energético</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="technology-box">
+            <h3>⚙️ Aerogeradores com controlo ativo de pitch</h3>
+            <p class="technology-name">Tecnologia: Gerador de gaiola de esquilo + Pitch variável ativo</p>
+            
+            <h4>Características:</h4>
+            <ul>
+                <li>Pás com ângulo de pitch <strong>variável e controlado ativamente</strong></li>
+                <li>Gerador de <strong>gaiola de esquilo</strong> ligado diretamente à rede</li>
+                <li>Sistema hidráulico ou elétrico para ajustar o pitch</li>
+            </ul>
+            
+            <h4>Mecanismo de resposta a rajadas:</h4>
+            <p>Acima da velocidade nominal do vento:</p>
+            <ul>
+                <li>O sistema de controlo <strong>ajusta o ângulo de pitch</strong> das pás</li>
+                <li>As pás orientam-se progressivamente <strong>"em bandeira" (feathering)</strong></li>
+                <li>Isto permite que o <strong>excesso de vento passe através</strong> sem ser captado</li>
+                <li>Mantém a <strong>potência constante</strong> no valor nominal</li>
+            </ul>
+            
+            <p>📚 Ver curva característica em: <a href="acmsl://viewertutorial%20-n%20-h
+433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C506F77657276657273757377696E646F6666696369616C63757276652E68746D6C65/">'Variable Pitch fixed-speed Power vs Wind Speed'</a></p>
+            
+            <h4>Controlo de velocidade de rotação:</h4>
+            <p>Similar à geração anterior:</p>
+            <ul>
+                <li>Gerador de gaiola de esquilo ligado diretamente à rede</li>
+                <li>Velocidade de rotação mantida muito próxima da velocidade síncrona</li>
+            </ul>
+            
+            <div class="didactic-box">
+                <h4>✅ Vantagens sobre a geração anterior:</h4>
+                <ul>
+                    <li><strong>Potência constante:</strong> Mantém potência nominal acima da velocidade nominal de vento</li>
+                    <li><strong>Menores cargas na torre:</strong> O feathering reduz forças horizontais comparado com o stall</li>
+                    <li><strong>Maior eficiência:</strong> Melhor aproveitamento do vento em toda a faixa operacional</li>
+                    <li><strong>Controlo de paragem:</strong> Pode parar o rotor de forma controlada girando as pás 90°</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="technology-box">
+            <h3>⚙️ Aerogeradores com controlo por resistência do rotor</h3>
+            <p class="technology-name">Tecnologia: RRC (Rotor Resistance Control) - Gerador de rotor bobinado + Pitch variável</p>
+            
+            <h4>Características:</h4>
+            <ul>
+                <li>Pás com pitch variável em bandeira (feathering)</li>
+                <li><strong>Gerador de rotor bobinado</strong> (não gaiola de esquilo)</li>
+                <li>Dispositivo eletrónico que permite inserir <strong>resistência variável</strong> no circuito do rotor</li>
+                <li><span class="key-concept">Momento de inércia elevado</span> do rotor e trem de potência</li>
+            </ul>
+            
+            <h4>Mecanismo de resposta a rajadas:</h4>
+            <p>Esta tecnologia introduz um conceito inovador: <strong>usar o trem de potência como armazenamento de energia</strong>:</p>
+            
+            <ol>
+                <li><strong>Durante uma rajada ascendente:</strong>
+                    <ul>
+                        <li>O sistema de pitch não consegue responder suficientemente rápido</li>
+                        <li>Capta-se <strong>mais potência</strong> do vento do que a que se pode entregar à rede</li>
+                        <li>O excesso de energia é usado para <strong>acelerar o rotor</strong></li>
+                        <li>O rotor atua como um <strong>volante de inércia</strong> armazenando energia cinética</li>
+                        <li>Isto requer que o gerador possa operar a <strong>velocidades variáveis</strong></li>
+                    </ul>
+                </li>
+                <li><strong>Durante uma rajada descendente:</strong>
+                    <ul>
+                        <li>O vento fornece menos energia do que a necessária</li>
+                        <li>O rotor <strong>desacelera</strong>, libertando energia cinética armazenada</li>
+                        <li>Isto ajuda a <strong>manter a potência entregue</strong> mais constante</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <div class="important-note">
+                <h4>🔑 Conceito-chave: O rotor como volante de inércia</h4>
+                <p>O <span class="key-concept">momento de inércia</span> do rotor é suficientemente elevado para que atue como um <strong>armazenamento de energia a curto prazo</strong>.</p>
+                <p>A energia cinética armazenada num rotor girante é:</p>
+                <p style="text-align: center; font-family: monospace; font-size: 18px;">E = ½ × I × ω²</p>
+                <p>Onde:</p>
+                <ul>
+                    <li>E = Energia cinética (J)</li>
+                    <li>I = Momento de inércia (kg·m²)</li>
+                    <li>ω = Velocidade angular (rad/s)</li>
+                </ul>
+                <p>Uma mudança em ω permite absorver ou libertar energia sem mudanças bruscas na potência entregue.</p>
+            </div>
+            
+            <h4>Solução tecnológica: Gerador de rotor bobinado</h4>
+            <p>Para que o rotor possa mudar a sua velocidade de rotação mantendo a ligação à rede:</p>
+            <ul>
+                <li>Utiliza-se um <strong>gerador de rotor bobinado</strong> (wound rotor)</li>
+                <li>Não se pode usar um gerador de gaiola de esquilo (velocidade quase fixa)</li>
+                <li>Incorpora-se um <strong>dispositivo eletrónico</strong> que permite inserir resistência variável no circuito do rotor</li>
+                <li>Isto permite controlar o <strong>escorregamento</strong> do gerador</li>
+                <li>📚 Explicação detalhada: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C4261736963636F6E6365707473696E526F746F72526573697374616E6365436F2E68746D6C65/">'Basic concepts in Rotor Resistance Controlled Wind Turbines'</a></li>
+            
+            </ul>
+            
+            <h4>Experimentos práticos:</h4>
+            <p>Para explorar o comportamento destes aerogeradores perante rajadas:</p>
+            <ul>
+                <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C57696E646775737473776974686C6F7777696E642E68746D6C65/">'Wind gusts with low wind'</a> - Rajadas com vento fraco</li>
+                
+                <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C57696E646775737473776974686869676877696E642E68746D6C65/">'Wind gusts with high wind'</a> - Rajadas com vento forte</li>
+            
+            </ul>
+        </div>
+
+        <div class="technology-box">
+            <h3>⚙️ Aerogeradores com gerador duplamente alimentado (DFIG)</h3>
+            <p class="technology-name">Tecnologia: DFIG (Doubly Fed Induction Generator) - Pitch variável + Velocidade variável</p>
+            
+            <h4>Características:</h4>
+            <ul>
+                <li>Pás com pitch variável em bandeira</li>
+                <li><strong>Gerador de indução duplamente alimentado (DFIG)</strong></li>
+                <li><strong>Conversores back-to-back</strong> no circuito do rotor</li>
+                <li>Faixa de velocidades operacionais muito ampla</li>
+                <li>Sistema de controlo sofisticado</li>
+            </ul>
+            
+            <h4>Mecanismo de resposta a rajadas:</h4>
+            <p>Similar ao RRC, utiliza a <strong>aceleração e desaceleração do rotor</strong> para absorver/libertar energia e compensar as diferenças entre a potência captada do vento e a potência entregue à rede.</p>
+            
+            <div class="didactic-box">
+                <h4>✅ Vantagens sobre RRC:</h4>
+                <ul>
+                    <li><strong>Faixa operacional muito mais ampla:</strong> Pode operar eficientemente numa faixa de velocidades de vento muito superior</li>
+                    <li><strong>Controlo mais sofisticado:</strong> Os conversores eletrónicos permitem um controlo preciso e rápido</li>
+                    <li><strong>Maior eficiência:</strong> Otimiza a velocidade de rotação para cada velocidade de vento</li>
+                    <li><strong>Melhor qualidade de potência:</strong> Controlo independente de potência ativa e reativa</li>
+                </ul>
+                <p>📚 Ver comportamento detalhado: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C4446494757544265686176696F722E68746D6C65/">DFIG WT Behavior</a></p>
+               
+                <p>📚 Sobre os conversores: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C4446494757544261636B546F4261636B436F6E766572746572732E68746D6C65/">Back-to-Back converters</a></p>
+ 
+            </div>
+            
+            <h4>Experimentos práticos:</h4>
+            <p>Para explorar o comportamento do DFIG perante rajadas:</p>
+            <ul>
+                <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C544357696E6447757374734C6F7757696E64732E68746D6C65/">'Wind gusts in low wind speeds'</a> - Rajadas com vento fraco</li>
+                <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C544357696E644775737473496E4869676857696E64732E68746D6C65/">'Wind gusts in high wind speeds'</a> - Rajadas com vento forte</li>
+            
+            </ul>
+        </div>
+
+        <h2>Quadro comparativo de estratégias</h2>
+        
+        <div class="didactic-box">
+            <h3>📊 Comparação de respostas a rajadas</h3>
+            <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                <tr style="background-color: #333; color: white;">
+                    <th style="padding: 12px; border: 1px solid #999;">Tecnologia</th>
+                    <th style="padding: 12px; border: 1px solid #999;">Controlo de Potência</th>
+                    <th style="padding: 12px; border: 1px solid #999;">Controlo de Velocidade</th>
+                    <th style="padding: 12px; border: 1px solid #999;">Resposta a Rajadas</th>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;"><strong>Pitch Fixo + Stall</strong></td>
+                    <td style="padding: 10px; border: 1px solid #999;">Perda aerodinâmica passiva</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Velocidade fixa (~1% variação)</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Projeto aerodinâmico das pás</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;"><strong>Pitch Variável + Fixed Speed</strong></td>
+                    <td style="padding: 10px; border: 1px solid #999;">Controlo ativo de pitch (feathering)</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Velocidade fixa (~1% variação)</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Ajuste de pitch (limitado pela velocidade do atuador)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;"><strong>RRC</strong></td>
+                    <td style="padding: 10px; border: 1px solid #999;">Pitch + Resistência rotor</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Velocidade limitadamente variável</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Pitch + Inércia do rotor como armazenamento</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #999;"><strong>DFIG</strong></td>
+                    <td style="padding: 10px; border: 1px solid #999;">Pitch + Conversores</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Velocidade amplamente variável</td>
+                    <td style="padding: 10px; border: 1px solid #999;">Pitch + Inércia do rotor + Controlo eletrónico sofisticado</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>Atividades experimentais propostas</h2>
+        
+        <div class="learning-objective">
+            <h3>🔬 Experimentos recomendados</h3>
+            <p>Para cada família de aerogeradores, realize os seguintes ensaios:</p>
+            <ol>
+                <li><strong>Configurar rajada padrão:</strong>
+                    <ul>
+                        <li>Utilize o modelo de rajada mostrado na Figura 1</li>
+                        <li>Ajuste os parâmetros conforme as especificações de cada simulador</li>
+                    </ul>
+                </li>
+                <li><strong>Monitorizar variáveis-chave:</strong>
+                    <ul>
+                        <li>Velocidade do vento (entrada)</li>
+                        <li>Velocidade de rotação do rotor (rpm)</li>
+                        <li>Ângulo de pitch das pás</li>
+                        <li>Potência gerada</li>
+                        <li>Binário no eixo principal</li>
+                    </ul>
+                </li>
+                <li><strong>Observar e registrar:</strong>
+                    <ul>
+                        <li>Tempo de resposta do sistema de pitch</li>
+                        <li>Variação de velocidade de rotação</li>
+                        <li>Flutuações na potência entregue</li>
+                        <li>Picos de binário mecânico</li>
+                    </ul>
+                </li>
+                <li><strong>Ensaios com rajadas em diferentes condições:</strong>
+                    <ul>
+                        <li>Rajadas com vento médio baixo (abaixo da velocidade nominal)</li>
+                        <li>Rajadas com vento médio alto (acima da velocidade nominal)</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>Análise comparativa</h2>
+        
+        <div class="learning-objective">
+            <h3>📝 Perguntas de análise</h3>
+            <ol>
+                <li><strong>Sobre a estabilidade do trem de potência:</strong>
+                    <ul>
+                        <li>Que tecnologia apresenta as menores variações de velocidade de rotação?</li>
+                        <li>Que tecnologia apresenta os picos de binário mecânico mais suaves?</li>
+                        <li>Como afeta o momento de inércia do rotor a resposta?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre a qualidade de potência:</strong>
+                    <ul>
+                        <li>Que tecnologia mantém a potência mais constante durante uma rajada?</li>
+                        <li>Em que casos se observariam problemas de flicker?</li>
+                        <li>Como melhora a qualidade de potência do DFIG em relação ao RRC?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre os mecanismos de controlo:</strong>
+                    <ul>
+                        <li>O pitch é suficiente para compensar rajadas rápidas?</li>
+                        <li>Que papel desempenha a velocidade variável na resposta?</li>
+                        <li>Por que a combinação de pitch + velocidade variável é superior?</li>
+                    </ul>
+                </li>
+                <li><strong>Sobre compromissos de projeto:</strong>
+                    <ul>
+                        <li>Que vantagens justificam a maior complexidade do DFIG?</li>
+                        <li>Em que cenários seria aceitável usar tecnologias mais simples?</li>
+                        <li>Como influencia a regulação elétrica na escolha da tecnologia?</li>
+				    </ul>
+			    </li>
+		    </ol>
+	    </div>
+	    <h2>Conceitos-chave</h2>
+        
+        <div class="didactic-box">
+            <h3>📌 Resumo de conceitos fundamentais</h3>
+            <ul>
+                <li>As rajadas de vento são mudanças bruscas de velocidade que desafiam o controlo do aerogerador</li>
+                <li>O sistema de pitch por si só pode ser insuficiente para compensar rajadas rápidas</li>
+                <li>O <strong>momento de inércia do rotor</strong> pode ser usado como armazenamento de energia a curto prazo</li>
+                <li>A capacidade de <strong>velocidade variável</strong> é chave para aproveitar a inércia do rotor</li>
+                <li>Cada tecnologia representa um compromisso entre <strong>complexidade, custo e rendimento</strong></li>
+                <li>A evolução tecnológica procura melhorar tanto a <strong>estabilidade mecânica</strong> como a <strong>qualidade de potência</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

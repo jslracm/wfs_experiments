@@ -1,0 +1,370 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osservazione delle operazioni di imbardata della gondola</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Studio del sistema di imbardata della gondola e dei fattori che controllano il processo di imbardata">
+    <meta name="keywords" content="yaw, orientamento, gondola, aerogeneratore, vento, controllo">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #topic_content {
+            /* Unified in base.css */
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 23px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        h4 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-top: 15px;
+        }
+
+        p, li {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .procedure-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .technical-detail {
+            background-color: #f5f5f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 3px solid #666;
+        }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("ObservationoftheNacelleYawoperat");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Osservazione delle operazioni di imbardata della gondola</h1>
+        </div>
+
+        <div id="topic_header_nav">
+            <a href="ComparisonofPowervsWindcurvesofW.html"><img src="img/arrow_left.png" alt="Precedente"/></a>
+            <a href="CostofPowerCablesuntwisting.html"><img src="img/arrow_right.png" alt="Successivo"/></a>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Obiettivi di apprendimento</h3>
+            <p>Dopo aver completato questo esperimento sarai in grado di:</p>
+            <ul>
+                <li>Comprendere la funzione e l'importanza del sistema di imbardata negli aerogeneratori</li>
+                <li>Identificare i fattori che il sistema di controllo monitora per decidere quando eseguire l'imbardata della gondola</li>
+                <li>Conoscere i diversi metodi per misurare il disallineamento rispetto al vento</li>
+                <li>Analizzare il processo di imbardata e le sue limitazioni operative</li>
+                <li>Comprendere il problema dell'attorcigliamento dei cavi di potenza</li>
+            </ul>
+        </div>
+
+        <h2>Introduzione: Perch&eacute; &egrave; necessaria l'imbardata?</h2>
+
+        <div class="didactic-box">
+            <h3>📖 Concetto fondamentale: Orientamento "sottovento"</h3>
+            <p>Negli aerogeneratori <span class="key-concept">"sottovento"</span> (con il rotore posizionato davanti alla torre, sul lato sopravvento), la gondola deve essere mantenuta <strong>rivolta verso il vento</strong> per massimizzare la cattura dell'energia eolica.</p>
+            <p>Se la gondola non &egrave; correttamente allineata:</p>
+            <ul>
+                <li>La potenza catturata dal vento si riduce</li>
+                <li>Aumentano i carichi laterali sul rotore e sulla torre</li>
+                <li>Aumenta l'usura dei componenti meccanici</li>
+                <li>Diminuisce l'efficienza complessiva dell'aerogeneratore</li>
+            </ul>
+        </div>
+
+        <h2>Il sistema di imbardata (Yaw)</h2>
+
+        <p>Per mantenere la gondola rivolta verso il vento, gli aerogeneratori incorporano un <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C596177696E6773756273797374656D2E68746D6C65/"><span class="key-concept">sottosistema di imbardata</span></a>.</p>
+
+        <div class="technical-detail">
+            <h3>⚙️ Componenti tipici del sistema di imbardata</h3>
+            <p>Il sistema include tipicamente <strong>due gruppi di motori con riduttori</strong>, uno per ogni direzione di rotazione:</p>
+            <ul>
+                <li><strong>Motori di imbardata:</strong> Forniscono la forza per ruotare la gondola</li>
+                <li><strong>Riduttori (ingranaggi riduttori):</strong> Riducono la velocit&agrave; e aumentano la coppia</li>
+                <li><strong>Corona dentata:</strong> Montata in cima alla torre</li>
+                <li><strong>Pignoni:</strong> Si ingranano con la corona dentata per trasmettere il movimento</li>
+                <li><strong>Freni di imbardata:</strong> Mantengono la gondola fissa quando non sono in corso operazioni di imbardata</li>
+                <li><strong>Sistemi di misura:</strong> Sensori che determinano l'orientamento della gondola e la direzione del vento</li>
+            </ul>
+        </div>
+
+        <h2>Fattori monitorati dal processo di imbardata</h2>
+        <p>Il <span class="key-concept">controllore dell'aerogeneratore</span> monitora costantemente diversi fattori prima di decidere se eseguire l'imbardata della gondola:</p>
+
+    <h3>1. Disallineamento della gondola rispetto alla direzione del vento</h3>
+
+    <div class="didactic-box">
+        <h3>📐 Metodi per misurare il disallineamento</h3>
+        <p>Questo valore pu&ograve; essere ottenuto in due modi diversi:</p>
+
+        <h4>Metodo A: Utilizzo di una banderuola</h4>
+        <p>Utilizza una <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C57696E64646972656374696F6E77696E6476616E652E68746D6C65/"><span class="key-concept">banderuola</span></a> montata sulla gondola:</p>
+        <ul>
+            <li>L'asse di riferimento della banderuola deve essere allineato con il piano verticale di simmetria della gondola</li>
+            <li>Misura l'angolo di disallineamento <strong>direttamente</strong></li>
+            <li><strong>Vantaggio:</strong> Misura diretta e semplice dell'errore di allineamento</li>
+            <li><strong>Svantaggio:</strong> Pu&ograve; essere influenzata dalla turbolenza creata dal rotore stesso</li>
+        </ul>
+
+        <h4>Metodo B: Utilizzo di un anemometro avanzato + Misurazione dell'orientamento assoluto</h4>
+        <p>Utilizza misurazioni assolute rispetto al Nord geografico:</p>
+        <ul>
+            <li>Un <strong>anemometro avanzato</strong> fornisce la direzione del vento (rispetto al Nord)</li>
+            <li>Un sistema di misura fornisce l'<strong>orientamento della gondola</strong> (rispetto al Nord)</li>
+            <li>Il controllore calcola la differenza tra le due misurazioni</li>
+            <li><strong>Vantaggio:</strong> Maggiore precisione, meno influenzato dalla turbolenza locale</li>
+            <li><strong>Svantaggio:</strong> Richiede che sia il meccanismo di misura dell'orientamento che l'anemometro siano correttamente <strong>calibrati rispetto al Nord</strong></li>
+        </ul>
+    </div>
+
+    <div class="important-note">
+        <h3>⚠️ Importanza della calibrazione</h3>
+        <p>Per il Metodo B &egrave; assolutamente critico che sia il sistema di misura dell'orientamento della gondola che l'anemometro siano <strong>correttamente calibrati e allineati al Nord geografico</strong>.</p>
+        <p>Qualsiasi errore di calibrazione risulter&agrave; in un errore sistematico nell'allineamento dell'aerogeneratore.</p>
+    </div>
+
+    <h3>2. Velocit&agrave; del vento corrente</h3>
+
+    <p>Il sistema di imbardata opera solo quando la velocit&agrave; del vento &egrave; entro un range appropriato, definito da due limiti:</p>
+
+    <div class="technical-detail">
+        <h3>🌬️ Limiti di velocit&agrave; del vento per le operazioni di imbardata</h3>
+        <ul>
+            <li><strong>'Minimo per l'imbardata' (Min per l'orientamento):</strong>
+                <ul>
+                    <li>Se il vento &egrave; al di sotto di questo valore, il sistema non esegue operazioni di imbardata</li>
+                    <li>Motivo: Con venti molto deboli, l'operazione consumerebbe pi&ugrave; energia di quella che si guadagnerebbe</li>
+                    <li>Inoltre, con venti deboli la direzione &egrave; solitamente molto variabile e instabile</li>
+                </ul>
+            </li>
+            <li><strong>'Massimo per il cut-in' (Max per il cutin):</strong>
+                <ul>
+                    <li>Se il vento supera questo valore, l'aerogeneratore potrebbe essere in un processo di arresto di emergenza</li>
+                    <li>Le operazioni di imbardata vengono sospese per ragioni di sicurezza</li>
+                </ul>
+            </li>
+        </ul>
+    <p>📚 Per maggiori dettagli, vedi questo <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C57696E646C696D6974732E68746D6C65/">tutorial sui limiti del vento</a>.</p>
+
+    </div>
+
+    <h3>3. Numero di giri accumulati dei cavi</h3>
+
+    <div class="didactic-box">
+        <h3>🔌 Il problema dell'attorcigliamento dei cavi</h3>
+        <p>I <span class="key-concept">cavi di potenza</span> trasportano l'elettricit&agrave; generata dal generatore elettrico (situato nella gondola, che ruota) al punto di connessione alla rete (situato alla base della torre, che &egrave; fisso).</p>
+
+        <p>Man mano che la gondola ruota seguendo i cambiamenti nella direzione del vento:</p>
+        <ul>
+            <li>I cavi si <strong>attorcigliano progressivamente su se stessi</strong></li>
+            <li>Si accumula <strong>sollecitazione meccanica</strong> nei cavi</li>
+            <li>Esiste il rischio di <strong>danno da torsione eccessiva</strong> se viene superato un limite</li>
+        </ul>
+
+        <p>Per questo motivo, il controllore mantiene un <strong>contatore dei giri accumulati</strong> (positivo in una direzione, negativo nell'altra). Quando viene raggiunto un limite predefinito, il sistema deve eseguire un'<span class="key-concept">operazione di distorcimento</span>.</p>
+
+    <p>📚 Per ulteriori informazioni su questo processo, vedi il <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C596177696E676F667468656E6163656C6C652E68746D6C65/">tutorial sull'imbardata della gondola</a>.</p>
+
+    </div>
+
+    <h3>4. Stato dell'aerogeneratore</h3>
+
+    <p>Il comportamento del sistema di imbardata dipende dallo stato operativo dell'aerogeneratore:</p>
+
+    <div class="technical-detail">
+        <h3>🔄 Strategia di imbardata in base allo stato</h3>
+        <ul>
+            <li><strong>In stato di Produzione:</strong>
+                <ul>
+                    <li>L'aerogeneratore sta generando elettricit&agrave;</li>
+                    <li>L'imbardata &egrave; prioritaria per massimizzare la cattura di energia</li>
+                    <li>Le soglie di disallineamento sono solitamente pi&ugrave; rigide</li>
+                </ul>
+            </li>
+            <li><strong>In stato Fermo:</strong>
+                <ul>
+                    <li>L'aerogeneratore non sta generando</li>
+                    <li>L'imbardata &egrave; meno critica</li>
+                    <li>Pu&ograve; essere tollerato un maggiore disallineamento</li>
+                    <li>&Egrave; il momento ideale per eseguire operazioni di distorcimento dei cavi</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <h2>Sessione pratica guidata consigliata</h2>
+
+    <div class="learning-objective">
+        <h3>🎓 Esperimento guidato</h3>
+        <p>Per osservare in dettaglio il processo completo di imbardata in condizioni di vento variabile, si raccomanda vivamente di seguire la sessione tecnica:</p>
+        <p>📚 <a href="shellcommand%20'C:%5CACMSL%5CWindFarmSimulator%5CViewerTutorialsWFS.exe'%20-n%20%20'C:%5CACMSL%5CWindFarmSimulator%5CHelp%5CEnglish%5CDSASWTSimulator%5CChangingthewinddirection.htmle'"><strong>"Cambio della direzione del vento"</strong></a></p>
+
+        <p>In questa sessione pratica sarai in grado di:</p>
+        <ul>
+            <li>Osservare come il sistema risponde ai cambiamenti graduali della direzione del vento</li>
+            <li>Analizzare le soglie di attivazione del controllore</li>
+            <li>Studiare il comportamento durante l'accumulo di giri dei cavi</li>
+            <li>Comprendere l'interazione tra tutti i fattori monitorati</li>
+            <li>Sperimentare con diverse configurazioni dei parametri</li>
+        </ul>
+    </div>
+
+    <h2>Considerazioni operative importanti</h2>
+
+    <div class="important-note">
+        <h3>⚡ Aspetti chiave dell'operazione</h3>
+        <ul>
+            <li><strong>Velocit&agrave; di imbardata:</strong> Tipicamente tra 0,3 e 0,5 gradi al secondo (molto lenta rispetto alla rotazione del rotore)</li>
+            <li><strong>Consumo energetico:</strong> I motori di imbardata consumano energia elettrica; l'imbardata non necessaria riduce la produzione netta</li>
+            <li><strong>Usura meccanica:</strong> Ogni operazione di imbardata causa usura agli ingranaggi, cuscinetti e componenti</li>
+            <li><strong>Compromesso di progettazione:</strong> Il controllore deve ottimizzare tra:
+                <ul>
+                    <li>Mantenere un buon allineamento (massima cattura di energia)</li>
+                    <li>Minimizzare le operazioni di imbardata (riduzione dell'usura e del consumo)</li>
+                    <li>Evitare di raggiungere i limiti di attorcigliamento dei cavi</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <h2>Attivit&agrave; di analisi</h2>
+
+    <div class="learning-objective">
+        <h3>📝 Esercizi proposti</h3>
+        <ol>
+            <li><strong>Analisi delle soglie:</strong>
+                <ul>
+                    <li>Perch&eacute; pensi che esista una soglia minima di disallineamento prima di attivare il sistema di imbardata?</li>
+                    <li>Cosa succederebbe se il sistema cercasse di mantenere un allineamento perfetto (errore di 0°) costantemente?</li>
+                </ul>
+            </li>
+            <li><strong>Confronto dei metodi di misura:</strong>
+                <ul>
+                    <li>Elenca i vantaggi e gli svantaggi di ciascun metodo di misura del disallineamento</li>
+                    <li>In quali situazioni sarebbe preferibile ogni metodo?</li>
+                </ul>
+            </li>
+            <li><strong>Strategie di distorcimento:</strong>
+                <ul>
+                    <li>&Egrave; meglio distorcere i cavi durante la produzione o durante uno stato di fermo?</li>
+                    <li>Quali fattori influenzano questa decisione?</li>
+                </ul>
+            </li>
+            <li><strong>Ottimizzazione dei parametri:</strong>
+                <ul>
+                    <li>Se un sito ha una direzione del vento molto variabile, come si adatterebbero i parametri?</li>
+                    <li>Se la direzione del vento &egrave; molto stabile, quali modifiche si farebbero?</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <h2>Concetti chiave da ricordare</h2>
+
+    <div class="didactic-box">
+        <h3>📌 Riepilogo</h3>
+        <ul>
+            <li>Il corretto allineamento della gondola &egrave; essenziale per massimizzare la cattura di energia</li>
+            <li>Il sistema di imbardata &egrave; un compromesso tra prestazioni energetiche, usura meccanica e consumo</li>
+            <li>Pi&ugrave; fattori (disallineamento, velocit&agrave; del vento, attorcigliamento dei cavi, stato dell'aerogeneratore) devono essere considerati prima di decidere di eseguire l'imbardata</li>
+            <li>Esistono due principali metodi per misurare il disallineamento, ognuno con vantaggi e svantaggi</li>
+            <li>L'attorcigliamento dei cavi impone importanti limiti operativi che richiedono operazioni di distorcimento</li>
+            <li>La corretta calibrazione dei sistemi di misura &egrave; assolutamente critica</li>
+            <li>Lo stato operativo dell'aerogeneratore influenza significativamente la strategia di imbardata</li>
+        </ul>
+    </div>
+</div>
+
+<div id="topic_footer">
+    <div id="topic_footer_content">
+        Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+    </div>
+</div>
+</body>
+</html>

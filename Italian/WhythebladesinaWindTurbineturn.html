@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perch&eacute; ruotano le pale di un aerogeneratore?</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Spiegazione didattica del principio aerodinamico che fa ruotare le pale degli aerogeneratori">
+    <meta name="keywords" content="aerogeneratore, pale, portanza, energia eolica, principio aerodinamico">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+
+        body {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        #topic_content {
+            /* Unified in base.css */
+        }
+
+        h1 {
+            font-size: 32px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 26px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        p, li {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("WhythebladesinaWindTurbineturn");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Perch&eacute; ruotano le pale di un aerogeneratore?</h1>
+        </div>
+
+        <div id="topic_header_nav">
+            <a href="Introduction.html"><img src="img/arrow_left.png" alt="Precedente"/></a>
+            <a href="ComparisonofcutinindifferentWind.html"><img src="img/arrow_right.png" alt="Successivo"/></a>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Obiettivo di apprendimento</h3>
+            <p>Al completamento di questa sezione, comprenderai il principio fisico fondamentale che consente la conversione dell'energia cinetica del vento in energia meccanica di rotazione in un aerogeneratore.</p>
+        </div>
+
+        <h2>Introduzione: Il ruolo delle pale in un aerogeneratore</h2>
+
+        <p>Le pale sono gli elementi chiave in cui avviene la <span class="key-concept">conversione dell'energia</span> in un aerogeneratore. Nello specifico, le pale trasformano parte dell'<span class="key-concept">energia cinetica del vento</span> in <span class="key-concept">energia cinetica di rotazione</span> del sistema di trasmissione dell'aerogeneratore.</p>
+
+        <h2>Come avviene questa conversione?</h2>
+
+        <p>Questa conversione energetica avviene grazie alle <span class="key-concept">forze aerodinamiche</span> generate quando il vento passa attraverso le pale. Queste forze causano il movimento rotazionale del rotore.</p>
+
+        <div class="didactic-box">
+            <h3>💭 Concezione errata comune</h3>
+            <p>A prima vista, potrebbe sembrare che le forze del vento semplicemente "spingano" le pale perpendicolarmente al piano di rotazione, come se il vento colpisse una parete verticale che ruota.</p>
+            <p><strong>Tuttavia, questa spiegazione &egrave; errata.</strong> Il principio di funzionamento reale &egrave; molto pi&ugrave; sofisticato ed efficiente.</p>
+        </div>
+
+        <h2>Il principio aerodinamico reale: La portanza</h2>
+
+        <p>Il vero motivo per cui le pale ruotano <strong>non &egrave; intuitivo</strong>, ma &egrave; fondamentale da comprendere per capire come funziona un aerogeneratore.</p>
+
+        <div class="important-note">
+            <h3>⚡ Principio chiave</h3>
+            <p>Le pale degli aerogeneratori funzionano seguendo un principio simile a quello che consente agli <strong>aerei di rimanere in volo</strong>.</p>
+            <p>Questo principio &egrave; basato sulla generazione di <span class="key-concept">forze di portanza</span> prodotte dal profilo aerodinamico delle pale.</p>
+        </div>
+
+        <h2>Approfondimento del concetto</h2>
+
+        <p>Per comprendere in dettaglio questo affascinante principio fisico, si raccomanda di rivedere la spiegazione completa nel tutorial:</p>
+
+        <div class="didactic-box">
+            <p>📚 <a class="rvts12" href="acmsl://viewertutorial%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C5768797468654875627475726E732E68746D6C65"><strong>"Perch&eacute; ruotano le pale?"</strong></a> - Tutorial completo</p>
+            <p>In questo tutorial troverai:</p>
+            <ul>
+                <li>Spiegazione dettagliata del profilo aerodinamico delle pale</li>
+                <li>Confronto con un'ala di aeroplano</li>
+                <li>Diagrammi di forze e vettori velocit&agrave;</li>
+                <li>Concetti di portanza e resistenza aerodinamica</li>
+            </ul>
+        </div>
+
+        <h2>Riepilogo dei concetti chiave</h2>
+
+        <div class="didactic-box">
+            <h3>📝 Punti importanti da ricordare:</h3>
+            <ol>
+                <li>Le pale convertono l'energia cinetica del vento in energia di rotazione</li>
+                <li>Questa conversione avviene attraverso forze aerodinamiche</li>
+                <li>Il principio NON &egrave; semplicemente il vento che "spinge"</li>
+                <li>Il principio reale &egrave; simile alla portanza degli aerei</li>
+                <li>Il profilo aerodinamico delle pale &egrave; essenziale per questo funzionamento</li>
+            </ol>
+        </div>
+
+        <h2>Attivit&agrave; suggerite</h2>
+
+        <div class="learning-objective">
+            <h3>🔬 Per consolidare il tuo apprendimento:</h3>
+            <ol>
+                <li>Rivedi il tutorial completo sul principio di portanza</li>
+                <li>Confronta il profilo di una pala di aerogeneratore con un'ala di aeroplano</li>
+                <li>Identifica le principali forze che agiscono su una pala in rotazione</li>
+                <li>Rifletti sul perch&eacute; questo principio &egrave; pi&ugrave; efficiente della semplice "spinta"</li>
+            </ol>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

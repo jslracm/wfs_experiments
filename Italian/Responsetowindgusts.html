@@ -1,0 +1,564 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risposta alle raffiche di vento</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Analisi del comportamento delle diverse famiglie di aerogeneratori in risposta alle raffiche di vento">
+    <meta name="keywords" content="raffiche, raffiche di vento, pitch, turbolenza, momento di inerzia, flicker, DSAS, RRC, DFIG">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header {
+            background-color: #EFEFEF;
+        }
+
+        body {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        #topic_content {
+            /* Unified in base.css */
+        }
+
+        h1 {
+            font-size: 28px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 23px;
+            line-height: 1.4;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        h4 {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-top: 15px;
+        }
+
+        p, li {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .learning-objective {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .didactic-box {
+            background-color: #f0f8ff;
+            border-left: 4px solid #0066cc;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .technology-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .important-note {
+            background-color: #ffe6e6;
+            border-left: 4px solid #cc0000;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .key-concept {
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .technology-name {
+            font-weight: bold;
+            color: #4caf50;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 15px 0;
+            display: block;
+        }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("Responsetowindgusts");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Risposta alle raffiche di vento</h1>
+        </div>
+
+        <div id="topic_header_nav">
+            <a href="CostofPowerCablesuntwisting.html"><img src="img/arrow_left.png" alt="Precedente"/></a>
+            <a href="DifferencesintheElectricGenerato.html"><img src="img/arrow_right.png" alt="Successivo"/></a>
+        </div>
+
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Obiettivi di apprendimento</h3>
+            <p>Dopo aver completato questo esperimento sarai in grado di:</p>
+            <ul>
+                <li>Comprendere la natura delle raffiche di vento e la loro modellazione</li>
+                <li>Identificare le sfide che le raffiche pongono al funzionamento degli aerogeneratori</li>
+                <li>Analizzare le diverse strategie di risposta in base alla tecnologia dell'aerogeneratore</li>
+                <li>Valutare il ruolo del momento di inerzia del rotore come accumulo di energia <h2>Introduzione: Il vento come fenomeno complesso</h2>
+
+    <div class="didactic-box">
+        <h3>🌪️ Caratteristiche del vento reale</h3>
+        <p>Il vento &egrave; un <span class="key-concept">fenomeno atmosferico complesso</span> difficile da modellare con precisione. In pratica, per la progettazione e l'analisi degli aerogeneratori si considerano tre parametri fondamentali:</p>
+        <ul>
+            <li><strong>Direzione:</strong> La direzione in cui soffia il vento (es. Nord, Sud-Ovest, ecc.)</li>
+            <li><strong>Velocit&agrave; media:</strong> La velocit&agrave; media in un periodo di tempo (tipicamente 10 minuti)</li>
+            <li><strong>Turbolenza:</strong> Le variazioni rapide e irregolari di velocit&agrave; e direzione sovrapposte alla velocit&agrave; media</li>
+        </ul>
+
+        <p>Dal punto di vista del dimensionamento strutturale e operativo degli aerogeneratori, queste caratteristiche vengono semplificate in due categorie principali:</p>
+        <ul>
+            <li><span class="key-concept">Vento medio:</span> Condizioni relativamente stabili</li>
+            <li><span class="key-concept">Raffiche di vento:</span> Cambiamenti di velocit&agrave; improvvisi e significativi</li>
+        </ul>
+    </div>
+
+    <h2>Caratterizzazione delle raffiche di vento</h2>
+
+    <p>Le <span class="key-concept">raffiche di vento</span> sono caratterizzate da diversi parametri:</p>
+
+    <div class="didactic-box">
+        <h3>📊 Parametri delle raffiche</h3>
+        <ul>
+            <li><strong>Velocit&agrave; massima:</strong> La velocit&agrave; di picco raggiunta durante la raffica</li>
+            <li><strong>Velocit&agrave; minima:</strong> Il minimo di velocit&agrave; (pu&ograve; essere inferiore alla velocit&agrave; media precedente)</li>
+            <li><strong>Ampiezza:</strong> La differenza tra velocit&agrave; massima e minima</li>
+            <li><strong>Tasso massimo di variazione:</strong> La rapidit&agrave; con cui cambia la velocit&agrave; del vento (m/s²)</li>
+            <li><strong>Durata:</strong> Quanto dura la raffica</li>
+        </ul>
+    </div>
+
+    <h3>Modello di raffica standard per i confronti</h3>
+
+    <p>Per confrontare il comportamento dei diversi aerogeneratori, viene utilizzato un modello di raffica standardizzato che consente test riproducibili:</p>
+
+    <div style="text-align: center; margin: 20px 0;">
+        <img alt="Modello di raffica di vento per il DFIG" src="lib/DFIG%20WindGust%20Def%20120x4.jpg">
+        <p style="font-style: italic; font-size: 14px;">Figura 1: Modello tipico di raffica di vento utilizzato per i test comparativi</p>
+    </div>
+
+    <p>Questo modello rappresenta una raffica idealizzata a forma di rampa caratterizzata da:</p>
+    <ul>
+        <li>Una velocit&agrave; iniziale stabile</li>
+        <li>Un aumento lineare della velocit&agrave; (rampa ascendente)</li>
+        <li>Un periodo di velocit&agrave; massima sostenuta</li>
+        <li>Una diminuzione lineare della velocit&agrave; (rampa discendente)</li>
+        <li>Ritorno alle condizioni stabili</li>
+    </ul>
+
+    <h2>La sfida delle raffiche</h2>
+
+    <div class="important-note">
+        <h3>⚠️ Problemi associati alle raffiche</h3>
+        <p>Le raffiche di vento pongono due problemi principali che l'aerogeneratore deve risolvere:</p>
+
+        <h4>1. Stabilit&agrave; del sistema di trasmissione</h4>
+        <ul>
+            <li>I cambiamenti improvvisi di velocit&agrave; del vento generano <strong>carichi dinamici</strong> sull'intero sistema meccanico</li>
+            <li>Possono causare <strong>oscillazioni torsionali</strong> sull'albero principale</li>
+            <li>Accelerano l'<strong>usura dei componenti</strong> (cuscinetti, ingranaggi)</li>
+            <li>In casi estremi, possono causare <strong>danni strutturali</strong></li>
+        </ul>
+
+        <h4>2. Qualit&agrave; della potenza erogata alla rete</h4>
+        <ul>
+            <li>Le variazioni della velocit&agrave; del rotore si traducono in <strong>fluttuazioni di potenza</strong></li>
+            <li>Queste fluttuazioni possono causare <strong>variazioni di tensione</strong> nella rete</li>
+            <li>Il problema del <span class="key-concept">"flicker"</span>: variazioni percettibili nell'intensit&agrave; luminosa delle lampade collegate alla rete</li>
+            <li>Impatto sulla <strong>qualit&agrave; del servizio elettrico</strong> per altri consumatori</li>
+        </ul>
+    </div>
+
+    <h2>Strategie generali di risposta</h2>
+
+    <div class="didactic-box">
+        <h3>🛠️ Meccanismi di compensazione</h3>
+        <p>In generale, la compensazione delle variazioni di velocit&agrave; del vento si ottiene tramite la <span class="key-concept">regolazione dell'angolo di pitch delle pale</span>. Tuttavia, nel caso delle raffiche:</p>
+
+        <div class="important-note">
+            <p><strong>Limitazione fondamentale:</strong> Il meccanismo di pitch pu&ograve; <strong>non essere abbastanza veloce</strong> da compensare i cambiamenti improvvisi di velocit&agrave; caratteristici delle raffiche.</p>
+        </div>
+
+        <p>Per questo motivo, le diverse famiglie di aerogeneratori hanno sviluppato <strong>meccanismi aggiuntivi</strong> per gestire le raffiche, concentrati particolarmente su:</p>
+        <ul>
+            <li>Mantenere la stabilit&agrave; del sistema di trasmissione</li>
+            <li>Garantire la qualit&agrave; della potenza erogata alla rete</li>
+        </ul>
+    </div>
+
+    <h2>Risposta per famiglia di aerogeneratori</h2>
+
+    <p>Di seguito viene descritto come ogni tecnologia affronta il problema delle raffiche:</p>
+
+    <div class="technology-box">
+        <h3>⚙️ Aerogeneratori di prima generazione: Pitch fisso e stallo aerodinamico</h3>
+        <p class="technology-name">Tecnologia: Generatore a gabbia di scoiattolo + Pitch fisso + Stallo passivo</p>
+
+        <h4>Caratteristiche:</h4>
+        <ul>
+            <li>Pale con angolo di pitch <strong>fisso</strong> (non regolabile)</li>
+            <li>Generatore a <strong>gabbia di scoiattolo</strong> collegato direttamente alla rete</li>
+            <li>Controllo passivo per <strong>stallo aerodinamico</strong></li>
+        </ul>
+
+        <h4>Meccanismo di risposta alle raffiche:</h4>
+        <p>La stabilit&agrave; del sistema di trasmissione si ottiene attraverso il <strong>progetto aerodinamico delle pale</strong>:</p>
+        <ul>
+            <li>Quando la velocit&agrave; del vento supera la velocit&agrave; nominale, le pale entrano in <strong>stallo aerodinamico</strong></li>
+            <li>In stallo, il flusso d'aria si separa dalla superficie della pala</li>
+            <li>Ci&ograve; provoca una <strong>riduzione automatica</strong> della potenza del vento catturata</li>
+            <li>Agisce come un limitatore naturale di potenza</li>
+        </ul>
+
+        <p>📚 Vedi la curva caratteristica in: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C506F77657276657273757377696E646F6666696369616C63757276652E68746D6C65/">'Potenza vs Velocit&agrave; del vento a pitch fisso'</a></p>
+
+        <h4>Controllo della velocit&agrave; di rotazione:</h4>
+        <p>Il numero di giri del sistema di trasmissione &egrave; controllato dalle caratteristiche del <strong>generatore a gabbia di scoiattolo</strong> collegato direttamente alla rete:</p>
+        <ul>
+            <li>La velocit&agrave; di rotazione &egrave; mantenuta molto vicina alla <strong>velocit&agrave; sincrona</strong> del generatore</li>
+            <li>Variazione tipica: non pi&ugrave; dell'1% della velocit&agrave; sincrona</li>
+            <li>📚 Ulteriori informazioni: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C496E746F64756374696F6E746F746865496E64756374696F6E4D616368696E652E68746D6C65/">Introduzione alle macchine a induzione</a> e
+                <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C47656E657261746F726368617261637465726973746963732E68746D6C65/">Caratteristiche del generatore</a></li>
+
+        </ul>
+
+        <div class="important-note">
+            <h4>⚠️ Limitazioni di questa tecnologia:</h4>
+            <ul>
+                <li><strong>Potenza erogata variabile:</strong> Al di sopra della velocit&agrave; nominale, la potenza <strong>diminuisce</strong> invece di rimanere costante</li>
+                <li><strong>Carichi sulla torre:</strong> Il fenomeno di stallo aumenta le <strong>forze orizzontali</strong> che la torre deve sopportare</li>
+                <li><strong>Efficienza ridotta:</strong> In condizioni di vento elevato, non viene catturato tutto il potenziale energetico</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="technology-box">
+        <h3>⚙️ Aerogeneratori con controllo attivo del pitch</h3>
+        <p class="technology-name">Tecnologia: Generatore a gabbia di scoiattolo + Pitch variabile attivo</p>
+
+        <h4>Caratteristiche:</h4>
+        <ul>
+            <li>Pale con <strong>angolo di pitch variabile controllato attivamente</strong></li>
+            <li>Generatore a <strong>gabbia di scoiattolo</strong> collegato direttamente alla rete</li>
+            <li>Sistema idraulico o elettrico per regolare il pitch</li>
+        </ul>
+
+        <h4>Meccanismo di risposta alle raffiche:</h4>
+        <p>Al di sopra della velocit&agrave; del vento nominale:</p>
+        <ul>
+            <li>Il sistema di controllo <strong>regola l'angolo di pitch delle pale</strong></li>
+            <li>Le pale vengono orientate progressivamente <strong>"in bandiera"</strong></li>
+            <li>Ci&ograve; consente al <strong>vento in eccesso di passare attraverso</strong> senza essere catturato</li>
+            <li>Mantiene la <strong>potenza costante</strong> al valore nominale</li>
+        </ul>
+
+        <p>📚 Vedi la curva caratteristica in: <a href="acmsl://viewertutorial%20-n%20-h
+433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44534153575453696D756C61746F725C506F77657276657273757377696E646F6666696369616C63757276652E68746D6C65/">'Potenza vs Velocit&agrave; del vento con pitch variabile a velocit&agrave; fissa'</a></p>
+
+        <h4>Controllo della velocit&agrave; di rotazione:</h4>
+        <p>Simile alla generazione precedente:</p>
+        <ul>
+            <li>Generatore a gabbia di scoiattolo collegato direttamente alla rete</li>
+            <li>Velocit&agrave; di rotazione mantenuta molto vicina alla velocit&agrave; sincrona</li>
+        </ul>
+
+        <div class="didactic-box">
+            <h4>✅ Vantaggi rispetto alla generazione precedente:</h4>
+            <ul>
+                <li><strong>Potenza costante:</strong> Mantiene la potenza nominale al di sopra della velocit&agrave; del vento nominale</li>
+                <li><strong>Carichi ridotti sulla torre:</strong> La messa in bandiera riduce le forze orizzontali rispetto allo stallo</li>
+                <li><strong>Maggiore efficienza:</strong> Migliore utilizzo del vento in tutto il range operativo</li>
+                <li><strong>Arresto controllato:</strong> Pu&ograve; fermare il rotore in modo controllato ruotando le pale di 90°</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="technology-box">
+        <h3>⚙️ Aerogeneratori con controllo della resistenza del rotore</h3>
+        <p class="technology-name">Tecnologia: RRC (Rotor Resistance Control) - Generatore a rotore avvolto + Pitch variabile</p>
+
+        <h4>Caratteristiche:</h4>
+        <ul>
+            <li>Pale con pitch variabile verso la bandiera</li>
+            <li>Generatore a <strong>rotore avvolto</strong> (non a gabbia di scoiattolo)</li>
+            <li>Dispositivo elettronico che consente di inserire una <strong>resistenza variabile</strong> nel circuito del rotore</li>
+            <li><span class="key-concept">Elevato momento di inerzia</span> del rotore e del sistema di trasmissione</li>
+        </ul>
+
+        <h4>Meccanismo di risposta alle raffiche:</h4>
+        <p>Questa tecnologia introduce un concetto innovativo: <strong>utilizzare il sistema di trasmissione come accumulo di energia</strong>:</p>
+
+        <ol>
+            <li><strong>Durante una raffica ascendente:</strong>
+                <ul>
+                    <li>Il sistema di pitch non riesce a rispondere abbastanza rapidamente</li>
+                    <li>Viene catturata dal vento <strong>pi&ugrave; potenza</strong> di quanta ne possa essere erogata alla rete</li>
+                    <li>L'energia in eccesso viene utilizzata per <strong>accelerare il rotore</strong></li>
+                    <li>Il rotore agisce come un <strong>volano</strong>, accumulando energia cinetica</li>
+                    <li>Ci&ograve; richiede che il generatore funzioni a <strong>velocit&agrave; variabili</strong></li>
+                </ul>
+            </li>
+            <li><strong>Durante una raffica discendente:</strong>
+                <ul>
+                    <li>Il vento fornisce meno energia di quella necessaria</li>
+                    <li>Il rotore <strong>decelera</strong>, rilasciando l'energia cinetica accumulata</li>
+                    <li>Ci&ograve; aiuta a <strong>mantenere la potenza erogata</strong> pi&ugrave; costante</li>
+                </ul>
+            </li>
+        </ol>
+
+        <div class="important-note">
+            <h4>🔑 Concetto chiave: Il rotore come volano</h4>
+            <p>Il <span class="key-concept">momento di inerzia</span> del rotore &egrave; sufficientemente elevato da agire come <strong>accumulo di energia a breve termine</strong>.</p>
+            <p>L'energia cinetica accumulata in un rotore in rotazione &egrave;:</p>
+            <p style="text-align: center; font-family: monospace; font-size: 18px;">E = ½ × I × ω²</p>
+            <p>Dove:</p>
+            <ul>
+                <li>E = Energia cinetica (J)</li>
+                <li>I = Momento di inerzia (kg·m²)</li>
+                <li>ω = Velocit&agrave; angolare (rad/s)</li>
+            </ul>
+            <p>Una variazione di ω consente di assorbire o rilasciare energia senza cambiamenti improvvisi nella potenza erogata.</p>
+        </div>
+
+        <h4>Soluzione tecnologica: Generatore a rotore avvolto</h4>
+        <p>Affinch&eacute; il rotore possa cambiare la sua velocit&agrave; di rotazione mantenendo la connessione alla rete:</p>
+        <ul>
+            <li>Viene utilizzato un <strong>generatore a rotore avvolto</strong></li>
+            <li>Non &egrave; possibile usare un generatore a gabbia di scoiattolo (velocit&agrave; quasi fissa)</li>
+            <li>Viene incorporato un <strong>dispositivo elettronico</strong> che consente di inserire resistenza variabile nel circuito del rotore</li>
+            <li>Ci&ograve; consente il controllo dello <strong>scorrimento</strong> del generatore</li>
+            <li>📚 Spiegazione dettagliata: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C4261736963636F6E6365707473696E526F746F72526573697374616E6365436F2E68746D6C65/">'Concetti di base negli aerogeneratori a controllo di resistenza del rotore'</a></li>
+
+        </ul>
+
+        <h4>Esperimenti pratici:</h4>
+        <p>Per esplorare il comportamento di questi aerogeneratori di fronte alle raffiche:</p>
+        <ul>
+            <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C57696E646775737473776974686C6F7777696E642E68746D6C65/">'Raffiche di vento con vento basso'</a> - Raffiche con vento basso</li>
+
+            <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C525243575453696D756C61746F725C57696E646775737473776974686869676877696E642E68746D6C65/">'Raffiche di vento con vento alto'</a> - Raffiche con vento alto</li>
+
+        </ul>
+    </div>
+
+    <div class="technology-box">
+        <h3>⚙️ Aerogeneratori con Generatore a Induzione Doppiamente Alimentato (DFIG)</h3>
+        <p class="technology-name">Tecnologia: DFIG (Doubly Fed Induction Generator) - Pitch variabile + Velocit&agrave; variabile</p>
+
+        <h4>Caratteristiche:</h4>
+        <ul>
+            <li>Pale con pitch variabile verso la bandiera</li>
+            <li><strong>Generatore a Induzione Doppiamente Alimentato (DFIG)</strong></li>
+            <li><strong>Convertitori back-to-back</strong> nel circuito del rotore</li>
+            <li>Range di velocit&agrave; operativa molto ampio</li>
+            <li>Sistema di controllo sofisticato</li>
+        </ul>
+
+        <h4>Meccanismo di risposta alle raffiche:</h4>
+        <p>Simile all'RRC, utilizza l'<strong>accelerazione e decelerazione del rotore</strong> per assorbire/rilasciare energia e compensare le differenze tra la potenza catturata dal vento e la potenza erogata alla rete.</p>
+
+        <div class="didactic-box">
+            <h4>✅ Vantaggi rispetto all'RRC:</h4>
+            <ul>
+                <li><strong>Range operativo molto pi&ugrave; ampio:</strong> Pu&ograve; operare efficientemente su un range di velocit&agrave; del vento molto pi&ugrave; ampio</li>
+                <li><strong>Controllo pi&ugrave; sofisticato:</strong> I convertitori elettronici consentono un controllo preciso e rapido</li>
+                <li><strong>Maggiore efficienza:</strong> Ottimizza la velocit&agrave; di rotazione per ogni velocit&agrave; del vento</li>
+                <li><strong>Migliore qualit&agrave; della potenza:</strong> Controllo indipendente della potenza attiva e reattiva</li>
+            </ul>
+            <p>📚 Vedi il comportamento dettagliato: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C4446494757544265686176696F722E68746D6C65/">Comportamento dell'aerogeneratore DFIG</a></p>
+
+            <p>📚 Sui convertitori: <a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C4446494757544261636B546F4261636B436F6E766572746572732E68746D6C65/">Convertitori back-to-back</a></p>
+
+        </div>
+
+        <h4>Esperimenti pratici:</h4>
+        <p>Per esplorare il comportamento del DFIG di fronte alle raffiche:</p>
+        <ul>
+            <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C544357696E6447757374734C6F7757696E64732E68746D6C65/">'Raffiche di vento a velocit&agrave; del vento basse'</a> - Raffiche con vento basso</li>
+            <li><a href="acmsl://viewertutorial%20-n%20-h433A5C41434D534C5C57696E644661726D53696D756C61746F725C48656C705C456E676C6973685C44464947575453696D756C61746F725C544357696E644775737473496E4869676857696E64732E68746D6C65/">'Raffiche di vento a velocit&agrave; del vento alte'</a> - Raffiche con vento alto</li>
+
+        </ul>
+    </div>
+
+    <h2>Riepilogo comparativo delle strategie</h2>
+
+    <div class="didactic-box">
+        <h3>📊 Confronto delle risposte alle raffiche</h3>
+        <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+            <tr style="background-color: #333; color: white;">
+                <th style="padding: 12px; border: 1px solid #999;">Tecnologia</th>
+                <th style="padding: 12px; border: 1px solid #999;">Controllo della potenza</th>
+                <th style="padding: 12px; border: 1px solid #999;">Controllo della velocit&agrave;</th>
+                <th style="padding: 12px; border: 1px solid #999;">Risposta alle raffiche</th>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #999;"><strong>Pitch fisso + Stallo</strong></td>
+                <td style="padding: 10px; border: 1px solid #999;">Stallo aerodinamico passivo</td>
+                <td style="padding: 10px; border: 1px solid #999;">Velocit&agrave; fissa (~1% variazione)</td>
+                <td style="padding: 10px; border: 1px solid #999;">Progetto aerodinamico delle pale</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #999;"><strong>Pitch variabile + Velocit&agrave; fissa</strong></td>
+                <td style="padding: 10px; border: 1px solid #999;">Controllo attivo del pitch (bandiera)</td>
+                <td style="padding: 10px; border: 1px solid #999;">Velocit&agrave; fissa (~1% variazione)</td>
+                <td style="padding: 10px; border: 1px solid #999;">Regolazione del pitch (limitata dalla velocit&agrave; dell'attuatore)</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #999;"><strong>RRC</strong></td>
+                <td style="padding: 10px; border: 1px solid #999;">Pitch + Resistenza del rotore</td>
+                <td style="padding: 10px; border: 1px solid #999;">Velocit&agrave; variabile limitata</td>
+                <td style="padding: 10px; border: 1px solid #999;">Pitch + Inerzia del rotore come accumulo</td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #999;"><strong>DFIG</strong></td>
+                <td style="padding: 10px; border: 1px solid #999;">Pitch + Convertitori</td>
+                <td style="padding: 10px; border: 1px solid #999;">Velocit&agrave; ampiamente variabile</td>
+                <td style="padding: 10px; border: 1px solid #999;">Pitch + Inerzia del rotore + Controllo elettronico sofisticato</td>
+            </tr>
+        </table>
+    </div>
+
+    <h2>Attivit&agrave; sperimentali proposte</h2>
+
+    <div class="learning-objective">
+        <h3>🔬 Esperimenti raccomandati</h3>
+        <p>Per ogni famiglia di aerogeneratori, esegui i seguenti test:</p>
+        <ol>
+            <li><strong>Configura la raffica standard:</strong>
+                <ul>
+                    <li>Utilizza il modello di raffica mostrato nella Figura 1</li>
+                    <li>Regola i parametri in base alle specifiche di ogni simulatore</li>
+                </ul>
+            </li>
+            <li><strong>Monitora le variabili chiave:</strong>
+                <ul>
+                    <li>Velocit&agrave; del vento (ingresso)</li>
+                    <li>Velocit&agrave; di rotazione del rotore (rpm)</li>
+                    <li>Angolo di pitch delle pale</li>
+                    <li>Potenza generata</li>
+                    <li>Coppia sull'albero principale</li>
+                </ul>
+            </li>
+            <li><strong>Osserva e registra:</strong>
+                <ul>
+                    <li>Tempo di risposta del sistema di pitch</li>
+                    <li>Variazione della velocit&agrave; di rotazione</li>
+                    <li>Fluttuazioni nella potenza erogata</li>
+                    <li>Picchi di coppia meccanica</li>
+                </ul>
+            </li>
+            <li><strong>Test con raffiche in diverse condizioni:</strong>
+                <ul>
+                    <li>Raffiche con vento medio basso (al di sotto della velocit&agrave; nominale)</li>
+                    <li>Raffiche con vento medio alto (al di sopra della velocit&agrave; nominale)</li>
+                </ul>
+            </li>
+        </ol>
+    </div>
+
+    <h2>Analisi comparativa</h2>
+
+    <div class="learning-objective">
+        <h3>📝 Domande di analisi</h3>
+        <ol>
+            <li><strong>Sulla stabilit&agrave; del sistema di trasmissione:</strong>
+                <ul>
+                    <li>Quale tecnologia mostra le minori variazioni di velocit&agrave; di rotazione?</li>
+                    <li>Quale tecnologia ha i picchi di coppia meccanica pi&ugrave; uniformi?</li>
+                    <li>Come influisce il momento di inerzia del rotore sulla risposta?</li>
+                </ul>
+            </li>
+            <li><strong>Sulla qualit&agrave; della potenza:</strong>
+                <ul>
+                    <li>Quale tecnologia mantiene la potenza pi&ugrave; costante durante una raffica?</li>
+                    <li>In quali casi si osserverebbero problemi di flicker?</li>
+                    <li>Come migliora la qualit&agrave; della potenza del DFIG rispetto all'RRC?</li>
+                </ul>
+            </li>
+            <li><strong>Sui meccanismi di controllo:</strong>
+                <ul>
+                    <li>Il pitch &egrave; sufficiente a compensare le raffiche veloci?</li>
+                    <li>Quale ruolo gioca la velocit&agrave; variabile nella risposta?</li>
+                    <li>Perch&eacute; la combinazione pitch + velocit&agrave; variabile &egrave; superiore?</li>
+                </ul>
+            </li>
+            <li><strong>Sui compromessi di progettazione:</strong>
+                <ul>
+                    <li>Quali vantaggi giustificano la maggiore complessit&agrave; del DFIG?</li>
+                    <li>In quali scenari sarebbero accettabili tecnologie pi&ugrave; semplici?</li>
+                    <li>Come influisce la regolamentazione elettrica sulla scelta della tecnologia?</li>
+				</ul>
+			</li>
+		</ol>
+	</div>
+	<h2>Concetti chiave</h2>
+
+    <div class="didactic-box">
+        <h3>📌 Riepilogo dei concetti fondamentali</h3>
+        <ul>
+            <li>Le raffiche di vento sono cambiamenti improvvisi di velocit&agrave; che mettono alla prova il controllo degli aerogeneratori</li>
+            <li>Il sistema di pitch da solo pu&ograve; essere insufficiente a compensare le raffiche veloci</li>
+            <li>Il <strong>momento di inerzia del rotore</strong> pu&ograve; essere utilizzato come accumulo di energia a breve termine</li>
+            <li>La capacit&agrave; di <strong>velocit&agrave; variabile</strong> &egrave; fondamentale per sfruttare l'inerzia del rotore</li>
+            <li>Ogni tecnologia rappresenta un compromesso tra <strong>complessit&agrave;, costo e prestazioni</strong></li>
+            <li>L'evoluzione tecnologica mira a migliorare sia la <strong>stabilit&agrave; meccanica</strong> che la <strong>qualit&agrave; della potenza</strong></li>
+        </ul>
+    </div>
+</div>
+
+<div id="topic_footer">
+    <div id="topic_footer_content">
+        Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+    </div>
+</div>
+</body>
+</html>

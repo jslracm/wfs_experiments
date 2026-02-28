@@ -1,0 +1,202 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Por que as pás de um aerogerador giram?</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Explicação dos princípios aerodinâmicos que fazem girar as pás de um aerogerador">
+    <meta name="keywords" content="aerodinâmica, sustentação, arrasto, perfil, pás, aerogerador, ângulo de ataque">
+
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+
+    <style type="text/css">
+        #topic_header { background-color: #EFEFEF; }
+        body { font-size: 15px; line-height: 1.6; }
+        #topic_content { }
+        h1 { font-size: 28px; line-height: 1.3; }
+        h2 { font-size: 23px; line-height: 1.4; margin-top: 25px; margin-bottom: 15px; }
+        h3 { font-size: 20px; line-height: 1.4; }
+        h4 { font-size: 18px; line-height: 1.4; margin-top: 15px; }
+        p, li { font-size: 16px; margin-bottom: 12px; }
+        .learning-objective { background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 18px; margin: 18px 0; }
+        .didactic-box { background-color: #f0f8ff; border-left: 4px solid #0066cc; padding: 18px; margin: 18px 0; }
+        .important-note { background-color: #ffe6e6; border-left: 4px solid #cc0000; padding: 18px; margin: 18px 0; }
+        .key-concept { font-weight: bold; color: #0066cc; }
+        img { max-width: 100%; height: auto; margin: 15px 0; display: block; }
+    </style>
+
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("WhythebladesinaWindTurbineturn");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Por que as pás de um aerogerador giram?</h1>
+        </div>
+        <div id="topic_header_nav">
+            <a href="Introduction.html"><img src="img/arrow_left.png" alt="Anterior"/></a>
+            <a href="ComparisonofcutinindifferentWind.html"><img src="img/arrow_right.png" alt="Seguinte"/></a>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Objetivos de aprendizagem</h3>
+            <p>Ao concluir este experimento, você será capaz de:</p>
+            <ul>
+                <li>Compreender por que as pás de um aerogerador têm a forma de um perfil aerodinâmico</li>
+                <li>Explicar como se gera a força de sustentação que move as pás</li>
+                <li>Distinguir entre força de sustentação e força de arrasto</li>
+                <li>Compreender o conceito de ângulo de ataque e sua importância</li>
+                <li>Entender o fenômeno de perda aerodinâmica (stall)</li>
+            </ul>
+        </div>
+
+        <h2>Introdução: A forma das pás</h2>
+
+        <div class="didactic-box">
+            <h3>✈️ Pás e asas: o mesmo princípio</h3>
+            <p>Observe a pá de um aerogerador: sua seção transversal tem uma forma muito particular, similar à de uma <span class="key-concept">asa de avião</span>. Isto não é uma coincidência — ambas funcionam pelo mesmo princípio aerodinâmico.</p>
+            <p>Esta forma especial chama-se <span class="key-concept">perfil aerodinâmico</span> (ou perfil alar) e possui:</p>
+            <ul>
+                <li><strong>Bordo de ataque:</strong> A parte dianteira arredondada, onde o ar impacta primeiro</li>
+                <li><strong>Bordo de fuga:</strong> A parte traseira afilada, por onde o ar sai</li>
+                <li><strong>Extradorso:</strong> A superfície superior, mais curvada</li>
+                <li><strong>Intradorso:</strong> A superfície inferior, mais plana</li>
+            </ul>
+        </div>
+
+        <h2>O princípio aerodinâmico</h2>
+
+        <div class="didactic-box">
+            <h3>🔬 Como se gera a sustentação</h3>
+            <p>Quando o ar flui ao redor de um perfil aerodinâmico:</p>
+            <ol>
+                <li>O ar que passa pelo <strong>extradorso</strong> (parte superior) deve percorrer uma distância maior</li>
+                <li>Para percorrer uma distância maior no mesmo tempo, deve-se mover mais <strong>rapidamente</strong></li>
+                <li>Pelo <strong>princípio de Bernoulli</strong>: onde a velocidade do fluido aumenta, a pressão diminui</li>
+                <li>Cria-se uma <strong>diferença de pressão</strong>: menor pressão acima, maior pressão abaixo</li>
+                <li>Esta diferença de pressão gera uma <span class="key-concept">força de sustentação</span> perpendicular ao fluxo de ar</li>
+            </ol>
+        </div>
+
+        <h2>Forças no perfil aerodinâmico</h2>
+
+        <p>Duas forças principais atuam sobre um perfil aerodinâmico:</p>
+
+        <div class="didactic-box">
+            <h3>📊 Sustentação e Arrasto</h3>
+            <ul>
+                <li><span class="key-concept">Força de sustentação (Lift):</span> Perpendicular à direção do vento. É a força "útil" que faz girar o rotor do aerogerador.</li>
+                <li><span class="key-concept">Força de arrasto (Drag):</span> Paralela à direção do vento. Opõe-se ao movimento e é a força "indesejada".</li>
+            </ul>
+            <p>O objetivo do design aerodinâmico é <strong>maximizar a sustentação</strong> e <strong>minimizar o arrasto</strong>.</p>
+        </div>
+
+        <h2>O ângulo de ataque</h2>
+
+        <div class="important-note">
+            <h3>📐 Conceito crítico: Ângulo de ataque</h3>
+            <p>O <span class="key-concept">ângulo de ataque</span> é o ângulo entre a direção do vento relativo e a linha de corda do perfil (linha reta imaginária do bordo de ataque ao bordo de fuga).</p>
+            <p>Este ângulo é <strong>fundamental</strong> porque:</p>
+            <ul>
+                <li>Ao <strong>aumentar</strong> o ângulo de ataque (moderadamente): aumenta a sustentação</li>
+                <li>Ao <strong>aumentar demais</strong> o ângulo de ataque: ocorre a <strong>perda aerodinâmica (stall)</strong></li>
+                <li>No <strong>stall</strong>: o fluxo de ar se separa da superfície e a sustentação cai drasticamente</li>
+            </ul>
+        </div>
+
+        <h2>A perda aerodinâmica (Stall)</h2>
+
+        <div class="didactic-box">
+            <h3>🌊 O fenômeno de Stall</h3>
+            <p>Quando o ângulo de ataque supera um <span class="key-concept">ângulo crítico</span> (tipicamente entre 12° e 20°, dependendo do perfil):</p>
+            <ol>
+                <li>O fluxo de ar no extradorso se <strong>separa</strong> da superfície da pá</li>
+                <li>Formam-se <strong>turbilhões e recirculações</strong></li>
+                <li>A zona de baixa pressão no extradorso desaparece parcialmente</li>
+                <li>A <strong>sustentação diminui</strong> abruptamente</li>
+                <li>O <strong>arrasto aumenta</strong> significativamente</li>
+            </ol>
+            <p>Este fenômeno é crucial na operação dos aerogeradores porque:</p>
+            <ul>
+                <li>Nos aerogeradores de <strong>pitch fixo</strong>: o stall é o mecanismo natural de limitação de potência</li>
+                <li>Nos aerogeradores de <strong>pitch variável</strong>: o sistema de controle ajusta o ângulo para evitar o stall e manter a potência ótima</li>
+            </ul>
+        </div>
+
+        <h2>Aplicação aos aerogeradores</h2>
+
+        <div class="didactic-box">
+            <h3>🔄 Da sustentação à rotação</h3>
+            <p>Nas pás de um aerogerador, a força de sustentação é decomposta em dois componentes:</p>
+            <ul>
+                <li><strong>Componente tangencial:</strong> Na direção de rotação — esta componente é a que <strong>faz girar o rotor</strong></li>
+                <li><strong>Componente axial:</strong> Na direção do vento — esta componente é suportada pela <strong>estrutura da torre</strong></li>
+            </ul>
+            <p>O vento que "vê" a pá em cada ponto não é apenas o vento que sopra horizontalmente, mas a <span class="key-concept">combinação do vento real com o vento gerado pela própria rotação da pá</span> (vento relativo).</p>
+        </div>
+
+        <h2>Experimento prático</h2>
+
+        <div class="learning-objective">
+            <h3>🔬 Atividade com o simulador</h3>
+            <p>Use o simulador DSAS para observar o comportamento aerodinâmico:</p>
+            <ol>
+                <li>Abra o simulador: <a href="acmsl://ldp%20-c%20dsas/">Simulador DSAS</a></li>
+                <li>Configure uma velocidade de vento baixa e observe como as pás começam a girar</li>
+                <li>Aumente progressivamente a velocidade do vento</li>
+                <li>Observe como, a partir de uma certa velocidade (velocidade nominal), a potência gerada se comporta de maneira diferente segundo a tecnologia</li>
+            </ol>
+            
+            <h4>Perguntas para reflexão:</h4>
+            <ul>
+                <li>Por que as pás têm diferentes ângulos ao longo de sua longitude (torção)?</li>
+                <li>Por que a velocidade nominal do vento não é igual à velocidade máxima permitida?</li>
+                <li>Que acontece com a sustentação quando o vento é muito forte?</li>
+            </ul>
+        </div>
+
+        <h2>Conceitos-chave</h2>
+        
+        <div class="didactic-box">
+            <h3>📌 Resumo</h3>
+            <ul>
+                <li>As pás usam perfis aerodinâmicos para gerar <strong>força de sustentação</strong></li>
+                <li>A sustentação é a força que faz girar o rotor do aerogerador</li>
+                <li>O <strong>ângulo de ataque</strong> é crítico: demasiado grande causa perda aerodinâmica (stall)</li>
+                <li>O controle do ângulo de pitch das pás permite regular a potência captada do vento</li>
+                <li>A perda aerodinâmica é utilizada como mecanismo de proteção ou limitação dependendo da tecnologia</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>

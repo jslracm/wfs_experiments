@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introdução aos Experimentos com Aerogeradores</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    <meta name="description" content="Introdução aos experimentos práticos com simuladores de aerogeradores">
+    <meta name="keywords" content="experimentos, aerogeradores, simulação, energia eólica, laboratório virtual">
+    
+    <link type="text/css" rel="stylesheet" media="all" href="css/reset.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/base.css" />
+    <link type="text/css" rel="stylesheet" media="all" href="css/hnd.css" />
+    
+    <style type="text/css">
+        #topic_header { background-color: #EFEFEF; }
+        body { font-size: 15px; line-height: 1.6; }
+        #topic_content { }
+        h1 { font-size: 28px; line-height: 1.3; }
+        h2 { font-size: 23px; line-height: 1.4; margin-top: 25px; margin-bottom: 15px; }
+        h3 { font-size: 20px; line-height: 1.4; }
+        h4 { font-size: 18px; line-height: 1.4; margin-top: 15px; }
+        p, li { font-size: 16px; margin-bottom: 12px; }
+        .learning-objective { background-color: #fff9e6; border-left: 4px solid #ffcc00; padding: 18px; margin: 18px 0; }
+        .didactic-box { background-color: #f0f8ff; border-left: 4px solid #0066cc; padding: 18px; margin: 18px 0; }
+        .procedure-box { background-color: #e8f5e9; border-left: 4px solid #4caf50; padding: 18px; margin: 18px 0; }
+        .important-note { background-color: #ffe6e6; border-left: 4px solid #cc0000; padding: 18px; margin: 18px 0; }
+        .key-concept { font-weight: bold; color: #0066cc; }
+    </style>
+    
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/hnd.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            if (top.frames.length == 0) {
+                var sTopicUrl = top.location.href.substring(top.location.href.lastIndexOf("/") + 1, top.location.href.length);
+                top.location.href = "Experiments.html?" + sTopicUrl;
+            } else {
+                var bTocSelected = false;
+                (function waitForTOC() {
+                    if (top && top.FrameTOC && top.FrameTOC.SelectTocItem) {
+                        top.FrameTOC.SelectTocItem("Introduction");
+                        bTocSelected = true;
+                    }
+                    if (!bTocSelected) setTimeout(function() { waitForTOC(); }, 300);
+                })();
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <div id="topic_header">
+        <div id="topic_header_content">
+            <h1 id="topic_header_text">Introdução aos Experimentos com Aerogeradores</h1>
+        </div>
+        <div id="topic_header_nav">
+            <a href="WhythebladesinaWindTurbineturn.html"><img src="img/arrow_right.png" alt="Seguinte"/></a>
+        </div>
+        <div class="clear"></div>
+    </div>
+    
+    <div id="topic_content">
+        <div class="learning-objective">
+            <h3>🎯 Objetivos de aprendizagem</h3>
+            <p>Ao concluir esta seção introdutória, você será capaz de:</p>
+            <ul>
+                <li>Compreender o propósito e a metodologia dos experimentos propostos</li>
+                <li>Conhecer as diferentes famílias de aerogeradores que serão analisadas</li>
+                <li>Familiarizar-se com as ferramentas de simulação disponíveis</li>
+                <li>Entender como os experimentos se relacionam com a operação real de aerogeradores</li>
+            </ul>
+        </div>
+
+        <h2>Sobre estes experimentos</h2>
+        
+        <div class="didactic-box">
+            <h3>📚 Contexto e Propósito</h3>
+            <p>Esta coleção de experimentos foi projetada para proporcionar uma <span class="key-concept">experiência prática</span> com os aspectos fundamentais do funcionamento dos aerogeradores. Utilizando <span class="key-concept">simuladores de bancada de laboratório virtual</span>, você poderá:</p>
+            <ul>
+                <li>Explorar o comportamento de diferentes tecnologias de aerogeradores</li>
+                <li>Observar fenômenos que na realidade requerem equipamentos custosos e condições específicas</li>
+                <li>Realizar medições e comparações de forma segura e reproduzível</li>
+                <li>Desenvolver uma compreensão intuitiva dos princípios de funcionamento</li>
+            </ul>
+        </div>
+
+        <h2>As famílias de aerogeradores</h2>
+        
+        <p>Os experimentos cobrem as três principais famílias tecnológicas de aerogeradores:</p>
+
+        <div class="procedure-box">
+            <h3>⚙️ Família DSAS (Direct Stall / Active Stall)</h3>
+            <p>Aerogeradores que utilizam o <span class="key-concept">fenômeno de perda aerodinâmica (stall)</span> para limitar a potência. Incluem:</p>
+            <ul>
+                <li><strong>Pitch fixo com stall passivo:</strong> As pás têm um ângulo fixo e dependem do desenho aerodinâmico para limitar a potência</li>
+                <li><strong>Pitch variável com stall ativo:</strong> As pás podem ajustar seu ângulo para controlar ativamente quando ocorre a perda aerodinâmica</li>
+            </ul>
+            <p>Para acessar o simulador DSAS:
+                <a href="acmsl://ldp%20-c%20dsas/">Abrir Simulador DSAS</a>
+            </p>
+        </div>
+
+        <div class="procedure-box">
+            <h3>⚙️ Família RRC (Rotor Resistance Control)</h3>
+            <p>Aerogeradores com <span class="key-concept">controle por resistência do rotor</span>. Características principais:</p>
+            <ul>
+                <li><strong>Gerador de rotor bobinado:</strong> Permite variar a velocidade de rotação</li>
+                <li><strong>Resistência variável no rotor:</strong> Dispositivo eletrônico que controla o deslizamento</li>
+                <li><strong>Pitch variável:</strong> Controle ativo do ângulo das pás</li>
+            </ul>
+            <p>Para acessar o simulador RRC:
+                <a href="acmsl://ldp%20-c%20rrc/">Abrir Simulador RRC</a>
+            </p>
+        </div>
+
+        <div class="procedure-box">
+            <h3>⚙️ Família DFIG (Doubly Fed Induction Generator)</h3>
+            <p>Aerogeradores com <span class="key-concept">gerador de indução duplamente alimentado</span>. Representam a tecnologia mais avançada:</p>
+            <ul>
+                <li><strong>Conversores back-to-back:</strong> Permitem controle total da velocidade de rotação</li>
+                <li><strong>Ampla faixa de velocidades:</strong> Operação otimizada para cada velocidade de vento</li>
+                <li><strong>Controle independente:</strong> Potência ativa e reativa controladas separadamente</li>
+            </ul>
+            <p>Para acessar o simulador DFIG:
+                <a href="acmsl://ldp%20-c%20dfig/">Abrir Simulador DFIG</a>
+            </p>
+        </div>
+
+        <h2>Metodologia dos experimentos</h2>
+        
+        <div class="didactic-box">
+            <h3>🔬 Como realizar os experimentos</h3>
+            <p>Cada experimento segue uma estrutura similar:</p>
+            <ol>
+                <li><strong>Objetivos de aprendizagem:</strong> O que você vai aprender</li>
+                <li><strong>Conceitos teóricos:</strong> Base necessária para compreender o experimento</li>
+                <li><strong>Procedimento:</strong> Passos detalhados para realizar o experimento no simulador</li>
+                <li><strong>Observações:</strong> O que observar e registrar</li>
+                <li><strong>Análise:</strong> Perguntas para refletir sobre os resultados obtidos</li>
+            </ol>
+        </div>
+
+        <h2>Ferramentas de simulação</h2>
+        
+        <div class="important-note">
+            <h3>🖥️ Os simuladores</h3>
+            <p>Cada família de aerogeradores possui seu próprio <span class="key-concept">simulador de bancada de laboratório virtual</span> que replica fielmente o comportamento de um aerogerador real. Os simuladores incluem:</p>
+            <ul>
+                <li><strong>Painéis de controle:</strong> Para configurar parâmetros operacionais</li>
+                <li><strong>Instrumentação virtual:</strong> Medidores, registradores gráficos (StripRecorders) e indicadores</li>
+                <li><strong>Gerador de perfis de vento:</strong> Para criar condições de vento específicas</li>
+                <li><strong>Visualização em tempo real:</strong> Animações e gráficos do funcionamento</li>
+            </ul>
+        </div>
+
+        <h2>Lista de experimentos</h2>
+        
+        <div class="learning-objective">
+            <h3>📋 Experimentos disponíveis</h3>
+            <ol>
+                <li><a href="WhythebladesinaWindTurbineturn.html"><strong>Por que as pás de um aerogerador giram?</strong></a> - Princípios aerodinâmicos fundamentais</li>
+                <li><a href="ComparisonofcutinindifferentWind.html"><strong>Comparação do arranque em diferentes famílias</strong></a> - Análise do processo de cut-in</li>
+                <li><a href="ComparisonofPowervsWindcurvesofW.html"><strong>Comparação das curvas Potência vs Vento</strong></a> - Curvas características de cada tecnologia</li>
+                <li><a href="ObservationoftheNacelleYawoperat.html"><strong>Observação da orientação da nacele (Yaw)</strong></a> - Sistema de alinhamento com o vento</li>
+                <li><a href="CostofPowerCablesuntwisting.html"><strong>Custo do desenrolamento dos cabos</strong></a> - Impacto econômico do desenrolamento</li>
+                <li><a href="Responsetowindgusts.html"><strong>Resposta a rajadas de vento</strong></a> - Comportamento ante condições de vento variável</li>
+                <li><a href="DifferencesintheElectricGenerato.html"><strong>Diferenças nos geradores elétricos</strong></a> - Tipos de geradores e suas características</li>
+            </ol>
+        </div>
+
+        <div class="important-note">
+            <h3>💡 Recomendação</h3>
+            <p>Recomenda-se realizar os experimentos na <strong>ordem proposta</strong>, já que cada um se baseia nos conceitos desenvolvidos nos anteriores. No entanto, cada experimento é suficientemente autônomo para ser realizado de forma independente se o estudante já tiver os conhecimentos prévios necessários.</p>
+        </div>
+    </div>
+    
+    <div id="topic_footer">
+        <div id="topic_footer_content">
+            Copyright &copy; 2017-2025 by AUTOMATED COMPUTING MACHINERY SL. All Rights Reserved.
+        </div>
+    </div>
+</body>
+</html>
